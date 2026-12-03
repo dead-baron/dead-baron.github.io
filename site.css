@@ -62,3 +62,24 @@ footer a { color: var(--dim); }
 .btn-cla:hover, .btn-cla:focus-visible { background: rgba(255,190,60,.08); }
 .hero-next { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .trailer-wide { background: #05020f url(/media/city-life-auto-poster.jpg) center / cover no-repeat; } }
+
+/* ---- Guides, the game's page, news ---- */
+.crumbs { font-size: 13px; color: var(--dim); margin: 18px 0 0; }
+.crumbs a { color: var(--dim); }
+.note { font-size: 14px; color: var(--dim); border-left: 3px solid var(--line); padding-left: 12px; }
+.toc { display: block; font-size: 13px; line-height: 1.9; letter-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 18px 0; }
+.toc a { color: var(--cyan); }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 36px 0 18px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
+a.card { display: flex; flex-direction: column; gap: 6px; margin: 0; text-decoration: none; color: var(--body); }
+a.card strong { color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 1px; }
+a.card em { color: var(--dim); font-style: normal; font-size: 12px; margin-top: auto; }
+a.card:hover, a.card:focus-visible { border-color: var(--cyan); outline: none; }
+.shot { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; image-rendering: pixelated; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin: 18px 0; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font-size: 13px; color: var(--dim); margin-top: 6px; }
+.post-meta { font-size: 13px; color: var(--dim); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 1px; margin: 0 0 12px; }
+.post-list article { border-bottom: 1px solid var(--line); padding: 6px 0 18px; }
+.post-list h2 { margin-top: 18px; }
+.post-list h2 a { color: var(--cyan); text-decoration: none; }

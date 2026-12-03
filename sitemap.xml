@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://deadbaron.com/</loc></url>
-  <url><loc>https://deadbaron.com/neon-asteroids/</loc></url>
-  <url><loc>https://deadbaron.com/guide/neon-asteroids/</loc></url>
-  <url><loc>https://deadbaron.com/about/</loc></url>
-  <url><loc>https://deadbaron.com/privacy/</loc></url>
-  <url><loc>https://deadbaron.com/contact/</loc></url>
+  <url><loc>https://deadbaron.com/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/games/city-life-auto/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/activities/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/getting-around/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/items/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/places/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/property/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/the-law/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/city-life-auto/ways-to-earn/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/guide/neon-asteroids/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/neon-asteroids/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/news/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/news/a-new-way-to-arrive/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/news/arrests-robberies-and-the-police/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/news/getting-ready-for-the-open-beta/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/news/the-first-full-build/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/news/the-redwoods/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/about/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/contact/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://deadbaron.com/privacy/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
