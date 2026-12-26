@@ -219,7 +219,7 @@ function worldPage() {
     ['play/neon-strip-start-line', 'Racers lined up on the Neon Strip at night in the rain', 'A wet night on the Neon Strip: a street race lines up.'],
     ['play/night-market', 'The Lantern Lane Night Market on the Neon Strip', 'Lantern Lane Night Market, on the Neon Strip.'],
     ['play/piazza-vecchia', 'A crowd dancing round the fountain on Piazza Vecchia', 'Dancing on Piazza Vecchia, in Old Town.'],
-    ['play/harbor-marina', 'Boats at the Harbor marina', 'The Harbor marina at noon.'],
+    ['play/harbor-marina', 'A seaplane moored at the Harbor marina', 'The Harbor marina at noon.'],
     ['play/sunset-beach-pier', 'Sunset Beach Pier at dusk', 'Sunset Beach Pier at dusk.'],
     ['play/bay-speedboat', 'A speedboat and its wake on the bay', 'Out on the bay, off Sunset Beach.'],
     ['play/valley-horseback', 'A rider on horseback beside a crop field at golden hour', 'On horseback in Willow Valley.'],
