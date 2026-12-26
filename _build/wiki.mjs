@@ -1,11 +1,11 @@
 // The City Life Auto guide's data pages: vehicles (with pictures drawn by the game's own renderer), weapons, fish, items.
 // Every number is read from the live game's tables, so a page says what the game does today.
 //   node _build/wiki.mjs --game /path/to/the/live/game [--no-pictures]
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, esc, money, page, write, gameRoot } from './lib.mjs';
-import { DATA_PAGES } from './wikipages.mjs';
+import { DATA_PAGES, guidePage } from './wikipages.mjs';
 import { png, lit, scale } from './png.mjs';
 
 const GAME = gameRoot();
@@ -42,17 +42,11 @@ const soldAt = (kind, id, each = true) => {
 };
 
 function wikiPage(slug, h1, lede, main, count, note = "These tables are written from the game's own data each time the game updates, so the numbers here are the ones the game uses.") {
-  const d = META[slug], k = DATA_PAGES.indexOf(d), prev = DATA_PAGES[k - 1], next = DATA_PAGES[k + 1];
-  write(BASE + slug + '/', page({
-    title: `${h1} - City Life Auto guide`, desc: d.blurb.slice(0, 155), path: BASE + slug + '/', image: '/media/og-image.jpg', type: 'article', current: '/guide/',
-    main: `<p class="crumbs"><a href="/guide/">Guides</a> › <a href="${BASE}">City Life Auto</a> › ${esc(d.title)}</p>
-<h1>${esc(h1.toUpperCase())}</h1>
-<p class="lede">${lede}</p>
-<p class="note">${note}</p>
-${main}
-<p class="pager">${prev ? `<a href="${BASE}${prev.slug}/">← ${esc(prev.title)}</a>` : `<a href="${BASE}">← The guide</a>`}${next ? `<a href="${BASE}${next.slug}/">${esc(next.title)} →</a>` : `<a href="${BASE}">The guide →</a>`}</p>
-<p><a class="btn btn-cla" href="https://play.deadbaron.com/">PLAY CITY LIFE AUTO FREE</a></p>`,
-  }));
+  const d = META[slug];
+  // the page's own list of headings (its <nav class="toc">) goes to the frame, which shows it in the tree and on a phone
+  const toc = []; const nav = /<nav class="toc">[\s\S]*?<\/nav>\n?/.exec(main);
+  if (nav) { for (const m of nav[0].matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)) toc.push([m[1], m[2].replace(/&amp;/g, '&')]); main = main.replace(nav[0], ''); }
+  write(BASE + slug + '/', guidePage({ slug, title: h1, desc: d.blurb.slice(0, 155), lede, toc, body: `<p class="note">${note}</p>\n${main}` }));
   console.log(`${slug}: ${count}`);
 }
 
@@ -105,7 +99,7 @@ async function vehicles() {
       const stats = [`Speed ${out10(d.max, topV)}/10`, `Acceleration ${out10(d.accel, topA)}/10`, `Toughness ${d.hp}`, `${d.seats} seat${d.seats === 1 ? '' : 's'}`].join(' · ');
       return `<div class="card veh-card" id="${note(d.name, 'Vehicles', 'vehicles', 'v-' + d.id)}">${img}<strong>${esc(d.name)}</strong><span class="price">${d.price ? money(d.price) : 'Not for sale'}</span><span>${stats}</span>${d.blurb ? `<em>${esc(d.blurb[0].toUpperCase() + d.blurb.slice(1))}.</em>` : ''}</div>`;
     }).join('\n');
-    parts.push(`<h2 id="${id}">${esc(name.toUpperCase())}</h2>\n<p class="note">${list.length} here. Speed and acceleration are out of 10 against the best in this group; toughness is how much damage it takes.</p>\n<div class="cards veh-cards">\n${cards}\n</div>`);
+    parts.push(`<h2 id="${id}">${esc(name)}</h2>\n<p class="note">${list.length} here. Speed and acceleration are out of 10 against the best in this group; toughness is how much damage it takes.</p>\n<div class="cards veh-cards">\n${cards}\n</div>`);
   }
   const dealers = [...new Set(Object.values(SHOPS).filter((s) => (s.buy || []).some((b) => b.kind === 'vehicle')).map((s) => s.title.replace(/ - .*$/, '')))];
   wikiPage('vehicles', 'Vehicles', `City Life Auto has ${n} vehicles, from a pedal bike to a gunship. This page lists every one, drawn by the game itself, with its price and how it drives.`,
@@ -134,7 +128,7 @@ function weapons() {
       w.mag ?? '-',
       soldAt('weapon', w.id),
     ]);
-    parts.push(`<h2>${esc(name.toUpperCase())}</h2>\n${table(['Weapon', 'Damage', 'Reach', 'Uses a second', 'Magazine', 'Sold at'], rows, list.map((w) => note(w.name, 'Weapons', 'weapons', 'w-' + w.id)))}`);
+    parts.push(`<h2>${esc(name)}</h2>\n${table(['Weapon', 'Damage', 'Reach', 'Uses a second', 'Magazine', 'Sold at'], rows, list.map((w) => note(w.name, 'Weapons', 'weapons', 'w-' + w.id)))}`);
   }
   wikiPage('weapons', 'Weapons', `The ${n} weapons in City Life Auto, from bare fists to a bazooka, with the numbers the game uses for each.`,
     `<p>Damage is out of an ordinary person's 100 health; a shotgun's is per pellet. Reach is in metres - a metre is one tile of the map. If you are arrested, illegal weapons are taken for good and legal ones are sent to your stash. How the police respond to what you do with them is on <a href="${BASE}the-law/">the law</a> page.</p>
@@ -151,7 +145,7 @@ function fishPage() {
   const parts = [];
   for (let r = 1; r < RARITY.length; r++) {
     const of = list.filter((f) => f.rare === r); if (!of.length) continue;
-    parts.push(`<h2 id="${RARITY[r].toLowerCase()}">${RARITY[r].toUpperCase()} FISH</h2>\n` + table(['Fish', 'Where', 'When', 'Bait', 'Weight', 'Sells for'], of.map((f) => [
+    parts.push(`<h2 id="${RARITY[r].toLowerCase()}">${RARITY[r]} fish</h2>\n` + table(['Fish', 'Where', 'When', 'Bait', 'Weight', 'Sells for'], of.map((f) => [
       `<strong>${esc(f.name)}</strong>`, esc(f.waters.map(water).join(', ')), WHEN[f.when] || esc(f.when), esc(baitFor(f).join(', ') || '-'),
       `${f.lb[0]}-${f.lb[1]} lb`, `${money(fishValue(f, f.lb[0]))}-${money(fishValue(f, f.lb[1]))}`,
     ]), of.map((f) => note(f.name, 'Fish', 'fish', 'f-' + f.id))));
@@ -162,9 +156,9 @@ function fishPage() {
     `<nav class="toc"><strong>On this page:</strong> ${RARITY.slice(1).map((r) => `<a href="#${r.toLowerCase()}">${r}</a>`).join(' · ')} · <a href="#rods">Rods</a> · <a href="#bait">Bait</a></nav>
 <p>A fish sells by its weight: the heavier the catch, the nearer the top of its range. Each kind takes certain baits, and each fish hooked uses one. A rod is made for fish up to a weight - hook one half as heavy again and the line snaps. How to cast, hook and land a fish is under fishing on the <a href="${BASE}activities/">activities</a> page.</p>
 ${parts.join('\n')}
-<h2 id="rods">RODS</h2>
+<h2 id="rods">Rods</h2>
 ${rods}
-<h2 id="bait">BAIT</h2>
+<h2 id="bait">Bait</h2>
 ${baits}`, `${FISH.length} fish`);
 }
 
@@ -176,14 +170,14 @@ function itemsPage() {
     const of = Object.entries(ITEMS).filter(([id, it]) => it.name && itemCat(id) === c.id).sort((a, b) => a[1].name.localeCompare(b[1].name));
     if (!of.length) continue; n += of.length;
     toc.push(`<a href="#${c.id}">${esc(c.name)}</a>`);
-    parts.push(`<h2 id="${c.id}">${esc(c.name.toUpperCase())}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)]), of.map(([id, it]) => note(it.name, c.name, 'item-list', 'i-' + id))));
+    parts.push(`<h2 id="${c.id}">${esc(c.name)}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)]), of.map(([id, it]) => note(it.name, c.name, 'item-list', 'i-' + id))));
   }
   const shops = Object.values(SHOPS).filter((s) => (s.buy || []).length).map((s) => [`<strong>${esc(s.title)}</strong>`, esc([...new Set(s.buy.map((b) => (b.kind === 'vehicle' ? VEHICLES[b.id]?.name : b.kind === 'weapon' ? WEAPONS[b.id]?.name : b.kind === 'ammo' ? `${WEAPONS[b.id]?.name || b.id} ammunition` : ITEMS[b.id]?.name)).filter(Boolean))].slice(0, 8).join(', ')) + (s.buy.length > 8 ? ` and more` : '')]);
   wikiPage('item-list', 'Items and shops', `The ${n} things a character can carry in City Life Auto, by kind: what each does, what it sells for and which shops stock it.`,
     `<nav class="toc"><strong>On this page:</strong> ${toc.join(' · ')} · <a href="#shops">Shops</a></nav>
 <p>"Sells for" is what a shop that takes the item pays you. Healing is out of a person's 100 health. What the main kinds of item are for is on the <a href="${BASE}items/">items and gear</a> page of the guide.</p>
 ${parts.join('\n')}
-<h2 id="shops">SHOPS AND WHAT THEY STOCK</h2>
+<h2 id="shops">Shops and what they stock</h2>
 ${table(['Shop', 'Stocks'], shops)}`, `${n} items, ${shops.length} shops`);
 }
 
@@ -218,3 +212,17 @@ fishPage();
 itemsPage();
 writeFileSync(join(ROOT, 'guide/city-life-auto/index-data.json'), JSON.stringify(INDEX));
 console.log(`the search's index: ${INDEX.length} rows`);
+
+// every topic and every row, A to Z
+{
+  const guide = JSON.parse(readFileSync(join(ROOT, 'guide/city-life-auto/index-guide.json'), 'utf8'));
+  const all = guide.filter((e) => e.s !== 'Guide page').concat(INDEX).filter((e) => /[a-z0-9]/i.test(e.t[0])).sort((x, y) => x.t.localeCompare(y.t, 'en', { sensitivity: 'base' }));
+  const by = new Map();
+  for (const e of all) { const c = /[a-z]/i.test(e.t[0]) ? e.t[0].toUpperCase() : '0-9'; if (!by.has(c)) by.set(c, []); by.get(c).push(e); }
+  const letters = [...by.keys()];
+  write(BASE + 'a-z/', guidePage({ slug: 'a-z', title: 'All topics, A to Z', desc: 'Every topic in the City Life Auto guide and every vehicle, weapon, fish and item in its tables, in one alphabetical list.',
+    lede: `Every topic in the guide and every row in its tables: ${all.length} entries. The search box finds the same things by name.`,
+    body: `<nav class="az-letters" aria-label="Letters">${letters.map((c) => `<a href="#az-${c.toLowerCase()}">${c}</a>`).join('')}</nav>
+${letters.map((c) => `<h2 id="az-${c.toLowerCase()}">${c}</h2>\n<ul class="az">\n${by.get(c).map((e) => `<li><a href="${e.u}">${esc(e.t)}</a> <small>${esc(e.s)}</small></li>`).join('\n')}\n</ul>`).join('\n')}` }));
+  console.log(`a-z: ${all.length} entries under ${letters.length} letters`);
+}

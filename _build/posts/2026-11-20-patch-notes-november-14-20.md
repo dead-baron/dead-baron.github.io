@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: The game got its logo and a title screen built round it. The Bag became the Inventory, casinos opened their doors, and the safety features for an open beta went in.
 updated: 2026-12-26
+image: /media/cla/title-1080.jpg
 
 A week of finish. Much of it came from one long list of notes taken on a phone.
+
+![The City Life Auto neon sign lit over the city at night](/media/cla/title-1080.jpg "The title screen's neon sign.")
 
 ## The front door
 

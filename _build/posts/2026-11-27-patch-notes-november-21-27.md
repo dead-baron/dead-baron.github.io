@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: The pre-beta art pass went live: every character, animal and plant redrawn, creeks and crags in the wilds, a new look for the menus. Plus vehicle trunks, cats, dogs off the lead and smarter reactions from the city's people.
 updated: 2026-12-26
+image: /media/cla/world/egret-marsh-boardwalk.jpg
 
 Most of this week's work was done to one side and switched on in a few large pieces, once each had been looked over. The largest went live on November 26.
+
+![A boardwalk across the Egret Marsh](/media/cla/world/egret-marsh-boardwalk.jpg "The Egret Marsh boardwalk, as it looks in December.")
 
 ## People and animals
 

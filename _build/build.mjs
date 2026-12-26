@@ -8,14 +8,15 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, SITE, esc, page, write } from './lib.mjs';
+import { ROOT, SITE, esc, page, write, fragment } from './lib.mjs';
 
 const KINDS = {
   news: { label: 'News', list: '/news/', title: 'news' },
   patch: { label: 'Patch notes', list: '/news/patch-notes/', title: 'patch notes' },
   devlog: { label: 'Dev blog', list: '/news/dev-blog/', title: 'dev blog' },
 };
-const PLAY = { 'City Life Auto': ['https://play.deadbaron.com/', 'PLAY CITY LIFE AUTO FREE', 'btn btn-cla'], 'Neon Asteroids': ['/neon-asteroids/', 'PLAY NEON ASTEROIDS', 'btn'] };
+const PLAY = { 'City Life Auto': ['https://play.deadbaron.com/', 'Play City Life Auto free', 'btn'], 'Neon Asteroids': ['/neon-asteroids/', 'Play Neon Asteroids', 'btn quiet'] };
+const CLA = 'City Life Auto';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (d) => { const [y, m, day] = d.split('-').map(Number); return `${MONTHS[m - 1]} ${day}, ${y}`; };
@@ -65,7 +66,7 @@ function markdown(src) {
     if (blank(l)) { i++; continue; }
     let m;
     if (l.startsWith('<')) { const b = []; while (i < lines.length && !blank(lines[i])) b.push(lines[i++]); out.push(b.join('\n')); continue; }
-    if ((m = l.match(/^(#{2,3}) (.+)$/))) { const h = m[1].length; out.push(`<h${h}>${inline(h === 2 ? m[2].toUpperCase() : m[2])}</h${h}>`); i++; continue; }
+    if ((m = l.match(/^(#{2,3}) (.+)$/))) { const h = m[1].length; out.push(`<h${h}>${inline(m[2])}</h${h}>`); i++; continue; }
     if ((m = l.match(/^!\[([^\]]*)\]\((\S+)(?: "([^"]*)")?\)$/))) { out.push(picture(m[1], m[2], m[3])); i++; continue; }
     if (/^[-*] /.test(l) || /^\d+\. /.test(l)) {
       const ordered = /^\d+\. /.test(l); const items = [];
@@ -114,29 +115,49 @@ function readPosts() {
 function postPage(p, newer, older) {
   const kind = KINDS[p.kind];
   const url = `/news/${p.slug}/`;
-  const meta = [`<time datetime="${p.date}">${longDate(p.date)}</time>`, p.game && esc(p.game), `<a href="${kind.list}">${kind.label}</a>`].filter(Boolean).join(' · ');
+  const meta = [`<span class="kind ${p.kind}">${kind.label}</span>`, `<time datetime="${p.date}">${longDate(p.date)}</time>`, p.game && esc(p.game)].filter(Boolean).join(' &nbsp; ');
   const play = PLAY[p.game];
   const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.updated || p.date,
     mainEntityOfPage: SITE + url, image: SITE + (p.image || '/media/city-life-auto-poster.jpg'),
     author: { '@type': 'Organization', name: 'Dead Baron', url: SITE + '/about/' }, publisher: { '@type': 'Organization', name: 'Dead Baron', url: SITE + '/' } };
-  const pager = `<p class="pager">${older ? `<a href="/news/${older.slug}/">← ${esc(older.title)}</a>` : '<span></span>'}${newer ? `<a href="/news/${newer.slug}/">${esc(newer.title)} →</a>` : '<span></span>'}</p>`;
-  const main = `<p class="crumbs"><a href="/news/">News</a> › <a href="${kind.list}">${kind.label}</a></p>
-<h1>${esc(p.title.toUpperCase())}</h1>
+  const pager = `<nav class="pager" aria-label="More posts">${older ? `<a href="/news/${older.slug}/"><span>Before this</span>${esc(older.title)}</a>` : '<span></span>'}${newer ? `<a href="/news/${newer.slug}/"><span>After this</span>${esc(newer.title)}</a>` : '<span></span>'}</nav>`;
+  const main = `<p class="crumbs"><a href="/news/">News</a> / <a href="${kind.list}">${kind.label}</a></p>
+<h1>${esc(p.title).replace(/([A-Z][a-z]+ \d+-(?:[A-Z][a-z]+ )?\d+)/, '<span class="nb">$1</span>')}</h1>
 <p class="post-meta">${meta}</p>
 <p class="lede">${inline(p.summary)}</p>
 ${markdown(p.body)}
-${play ? `<p><a class="${play[2]}" href="${play[0]}">${play[1]}</a></p>\n` : ''}${pager}
-<p><a href="${kind.list}">← All ${kind.label.toLowerCase()}</a></p>`;
-  write(url, page({ title: `${p.title} - ${p.game ? p.game + ' ' : 'Dead Baron '}${kind.title}`, desc: p.summary, path: url, image: p.image, type: 'article',
+${play ? `<p class="actions"><a class="${play[2]}" href="${play[0]}">${play[1]}</a></p>\n` : ''}${pager}
+<p><a href="${kind.list}">All ${kind.label.toLowerCase()}</a></p>`;
+  const cla = p.game === CLA;
+  write(url, page({ title: `${p.title} - ${p.game ? p.game + ' ' : 'Dead Baron '}${kind.title}`, desc: p.summary, path: url, image: p.image || (cla ? undefined : '/media/og-image.jpg'), type: 'article',
+    current: '/news/', theme: cla ? 'cla' : 'studio', bar: cla ? (p.kind === 'patch' ? KINDS.patch.list : KINDS.devlog.list) : '', width: 'read',
     extraHead: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`, main }));
 }
 
+const ledger = (posts) => `<ul class="ledger">\n${posts.map((p) => `<li><div class="when"><span class="kind ${p.kind}">${KINDS[p.kind].label}</span><br><time datetime="${p.date}">${longDate(p.date)}</time></div><div><h3><a href="/news/${p.slug}/">${esc(p.title)}</a></h3><p>${inline(p.summary)}</p></div></li>`).join('\n')}\n</ul>`;
+
 function listPage(path, heading, lede, posts, desc) {
-  const tabs = `<p class="tabs">${[['/news/', 'All'], [KINDS.patch.list, 'Patch notes'], [KINDS.devlog.list, 'Dev blog']].map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</p>`;
+  const tabs = `<nav class="tabs" aria-label="Kinds of post">${[['/news/', 'Everything'], [KINDS.patch.list, 'Patch notes'], [KINDS.devlog.list, 'Dev blog']].map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
   const pinned = path === KINDS.patch.list ? [] : posts.filter((p) => p.pin).sort((x, y) => +x.pin - +y.pin);
-  const start = pinned.length ? `<h2>START HERE</h2>\n<div class="cards">\n${pinned.map((p) => `<a class="card" href="/news/${p.slug}/"><strong>${esc(p.title)}</strong><span>${inline(p.summary)}</span></a>`).join('\n')}\n</div>\n<h2>${path === '/news/' ? 'LATEST' : 'ALL POSTS'}</h2>\n` : '';
-  const items = posts.map((p) => `<article><h2><a href="/news/${p.slug}/">${esc(p.title.toUpperCase())}</a></h2><p class="post-meta"><time datetime="${p.date}">${longDate(p.date)}</time> · ${KINDS[p.kind].label}${p.game ? ' · ' + esc(p.game) : ''}</p><p>${inline(p.summary)}</p></article>`).join('\n');
-  write(path, page({ title: `${heading} - Dead Baron`, desc, path, main: `<h1>${esc(heading.toUpperCase())}</h1>\n<p class="lede">${esc(lede)}</p>\n${tabs}\n${start}<div class="post-list">\n${items}\n</div>` }));
+  const start = pinned.length ? `<h2>Start here</h2>\n<ul class="cards">\n${pinned.map((p) => `<li><a class="card" href="/news/${p.slug}/"><strong>${esc(p.title)}</strong><span>${inline(p.summary)}</span></a></li>`).join('\n')}\n</ul>\n<h2>${path === '/news/' ? 'Latest' : 'All posts'}</h2>\n` : '';
+  const cla = path !== '/news/';
+  write(path, page({ title: `${heading} - Dead Baron`, desc, path, current: '/news/', theme: cla ? 'cla' : 'studio', bar: cla ? path : '',
+    main: `<h1>${esc(heading)}</h1>\n<p class="lede">${esc(lede)}</p>\n${tabs}\n${start}${ledger(posts)}` }));
+}
+
+// ---- the pages kept as HTML in _build/pages/: each through the same frame; the home page with the newest posts in it ----
+function pages(posts) {
+  const dir = join(ROOT, '_build', 'pages'); let n = 0;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.html')).sort()) {
+    const { meta, html } = fragment(readFileSync(join(dir, f), 'utf8'));
+    if (!meta.path || !meta.title || !meta.desc) throw new Error(`${f}: a page needs path, title and desc`);
+    const ld = []; const body = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, (m) => { ld.push(m.trim()); return ''; })
+      .replace('<!-- LATEST -->', ledger(posts.slice(0, 4)));
+    write(meta.path, page({ title: meta.title, desc: meta.desc, path: meta.path, image: meta.image, robots: meta.robots, theme: meta.theme || 'studio', bar: meta.bar || '', width: meta.width || 'wide',
+      current: meta.current || meta.path, type: meta.type || 'website', extraHead: ld.length ? ld.join('\n') + '\n' : '', main: body.trim() }));
+    n++;
+  }
+  return n;
 }
 
 function feed(posts) {
@@ -184,10 +205,19 @@ function sitemap(posts) {
 }
 
 const posts = readPosts();
+const hand = pages(posts);
+// the page GitHub Pages shows for an address that isn't there
+writeFileSync(join(ROOT, '404.html'), page({ title: 'Nothing at this address - Dead Baron', desc: 'There is no page at this address on deadbaron.com.', path: '/404.html', robots: 'noindex',
+  main: `<div class="studio">
+<img class="mascot" src="/brand/emblem.png" width="372" height="255" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign">
+<div><h1>Nothing at this address</h1>
+<p class="lede">The page may have moved when the site was rebuilt. These are the places most people are looking for.</p>
+<p class="actions"><a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a><a class="btn quiet" href="/guide/city-life-auto/">The guide</a><a class="btn quiet" href="/news/">News</a><a class="btn quiet" href="/">Home</a></p></div>
+</div>` }));
 posts.forEach((p, i) => postPage(p, posts[i - 1], posts[i + 1]));
 listPage('/news/', 'News', "What's new in our games, and how they are being made.", posts, "Patch notes, the developer blog and news for City Life Auto and Dead Baron's other games.");
 listPage(KINDS.patch.list, 'Patch notes', 'What changed in City Life Auto, week by week.', posts.filter((p) => p.kind === 'patch'), 'City Life Auto patch notes: what was added, changed and fixed each week.');
 listPage(KINDS.devlog.list, 'Dev blog', 'How the games are designed and built, from the first day on.', posts.filter((p) => p.kind === 'devlog'), 'The Dead Baron developer blog: design decisions, art and how City Life Auto came together.');
 feed(posts);
 const n = sitemap(posts);
-console.log(`${posts.length} posts (${posts.filter((p) => p.kind === 'patch').length} patch notes, ${posts.filter((p) => p.kind === 'devlog').length} dev blog, ${posts.filter((p) => p.kind === 'news').length} news), ${n} pages in the sitemap`);
+console.log(`${hand} pages from _build/pages; ${posts.length} posts (${posts.filter((p) => p.kind === 'patch').length} patch notes, ${posts.filter((p) => p.kind === 'devlog').length} dev blog, ${posts.filter((p) => p.kind === 'news').length} news), ${n} pages in the sitemap`);

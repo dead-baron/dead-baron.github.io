@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: Accounts, chat and anti-cheat went in ahead of the beta. Logging off became a choice with a cost, the first car has to be earned, and new players arrive by train.
 updated: 2026-12-26
+image: /media/cla/world/north-point-harbor.jpg
 
 This week laid the groundwork for opening the game to strangers. The biggest player-facing piece, the new arrival by train, has [a post of its own](/news/a-new-way-to-arrive/).
+
+![North Point and its harbor](/media/cla/world/north-point-harbor.jpg "North Point, as it looks in December.")
 
 ## Ahead of the beta
 

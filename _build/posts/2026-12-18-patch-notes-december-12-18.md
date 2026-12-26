@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: The first week of the beta. The sewers became one network under the whole city, a sixth wanted star brings the army, the TV at home plays films and games, and the first balance changes came from watching people play.
 updated: 2026-12-26
+image: /media/cla/play/neon-strip-rain.jpg
 
 The first full week with players in the city. Several of these changes came straight from watching what they did.
+
+![Racers crossing a junction on the Neon Strip in the rain at night](/media/cla/play/neon-strip-rain.jpg "Rain on the Neon Strip.")
 
 ## Under the city
 

@@ -3,8 +3,11 @@ date: 2026-10-03
 kind: news
 game: City Life Auto
 summary: Where it started: a shared top-down city with traffic, careers, the police, and the basics of a life to live.
+image: /media/cla/history/2026-10-03-first-street.jpg
 
 <p>City Life Auto started from a simple idea: the top-down crime games of the late 1990s, but with a whole life to live in the city, shared by up to a hundred players in a browser with nothing to install.</p>
+
+![A street in the first build of City Life Auto, October 3](/media/cla/history/2026-10-03-first-street.jpg "A street in the first build, October 3.")
 
 <p>The first full build put the foundations in place. The game runs on a server that decides everything - who hit whom, who owns what, where the police are - while your browser draws the city and sends your controls. That keeps the game fair and lets a cheap phone play alongside a gaming PC.</p>
 

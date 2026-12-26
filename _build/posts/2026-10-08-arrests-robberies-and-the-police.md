@@ -3,8 +3,11 @@ date: 2026-10-08
 kind: news
 game: City Life Auto
 summary: Being busted is now a real arrest, store robberies carry hot money, and the police come harder with every star.
+image: /media/cla/history/2026-10-03-busted.jpg
 
 <p>Crime in City Life Auto should have consequences you can play around, so this update rebuilt how the law works.</p>
+
+![The busted screen in the first build of City Life Auto](/media/cla/history/2026-10-03-busted.jpg "Busted, in the first build of October 3.")
 
 <h2>ARRESTS</h2>
 

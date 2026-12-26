@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-6025128804101689">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev blog - Dead Baron</title>
 <meta name="description" content="The Dead Baron developer blog: design decisions, art and how City Life Auto came together.">
@@ -11,10 +12,17 @@
 <meta property="og:description" content="The Dead Baron developer blog: design decisions, art and how City Life Auto came together.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deadbaron.com/news/dev-blog/">
-<meta property="og:image" content="https://deadbaron.com/media/city-life-auto-poster.jpg">
+<meta property="og:image" content="https://deadbaron.com/media/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/brand/icon-192.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="alternate" type="application/atom+xml" title="Dead Baron news" href="/feed.xml">
+<link rel="preload" href="/fonts/CLAPixel-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/SourceSans3-Text.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 <script>
   window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
@@ -24,27 +32,38 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM3S9WFT1C"></script>
 </head>
-<body>
-<header><a class="brand" href="/">DEAD BARON</a><nav><a href="/">HOME</a><a href="/games/city-life-auto/">CITY LIFE AUTO</a><a href="/guide/">GUIDES</a><a href="/news/" aria-current="page">NEWS</a><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a></nav></header>
-<main>
-<h1>DEV BLOG</h1>
+<body class="cla">
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Dead Baron, home"><img src="/brand/mark.png" width="54" height="43" alt=""><img class="word" src="/brand/wordmark.png" width="207" height="30" alt="Dead Baron"></a>
+<nav aria-label="Site"><a href="/games/city-life-auto/">City Life Auto</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/" aria-current="page">News</a><a href="/about/">Studio</a></nav>
+<a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a>
+</div></header>
+<div class="gamebar"><div class="wrap"><a class="name" href="/games/city-life-auto/">City Life Auto</a><a href="/games/city-life-auto/">Overview</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/patch-notes/">Patch notes</a><a href="/news/dev-blog/" aria-current="page">Dev blog</a></div></div>
+<main><div class="wrap">
+<h1>Dev blog</h1>
 <p class="lede">How the games are designed and built, from the first day on.</p>
-<p class="tabs"><a href="/news/">All</a><a href="/news/patch-notes/">Patch notes</a><a href="/news/dev-blog/" aria-current="page">Dev blog</a></p>
-<h2>START HERE</h2>
-<div class="cards">
-<a class="card" href="/news/city-life-auto-the-idea-and-how-it-grew/"><strong>City Life Auto: the idea, and how it grew</strong><span>A top-down crime game with a whole life in it, shared by a hundred players, that opens in a browser on an ordinary phone. This is the idea the game started from, the rules it has kept, and how it grew in twelve weeks.</span></a>
-</div>
-<h2>ALL POSTS</h2>
-<div class="post-list">
-<article><h2><a href="/news/city-life-auto-the-idea-and-how-it-grew/">CITY LIFE AUTO: THE IDEA, AND HOW IT GREW</a></h2><p class="post-meta"><time datetime="2026-12-26">December 26, 2026</time> · Dev blog · City Life Auto</p><p>A top-down crime game with a whole life in it, shared by a hundred players, that opens in a browser on an ordinary phone. This is the idea the game started from, the rules it has kept, and how it grew in twelve weeks.</p></article>
-<article><h2><a href="/news/what-you-carry-can-be-lost/">WHAT YOU CARRY CAN BE LOST</a></h2><p class="post-meta"><time datetime="2026-11-04">November 4, 2026</time> · Dev blog · City Life Auto</p><p>From its first day, City Life Auto has drawn a line between what you carry and what you have put away. This is why going down costs something, why logging off is not an escape, and why none of it is for sale.</p></article>
-<article><h2><a href="/news/teaching-without-a-tutorial/">TEACHING WITHOUT A TUTORIAL</a></h2><p class="post-meta"><time datetime="2026-11-04">November 4, 2026</time> · Dev blog · City Life Auto</p><p>The game once opened with a guided tour of the city. It was replaced by a train, one question and a goal of three steps. This is why the tour went, and what the first minutes are for.</p></article>
-<article><h2><a href="/news/the-world-three-times-over/">THE WORLD, THREE TIMES OVER</a></h2><p class="post-meta"><time datetime="2026-10-15">October 15, 2026</time> · Dev blog · City Life Auto</p><p>City Life Auto's world was built three times in its first two weeks: two islands, then a city re-laid at real size, then a whole region with a gulf, a desert and mountains. This is why, and what each version taught.</p></article>
-<article><h2><a href="/news/sixteen-bit-pixels-under-modern-light/">SIXTEEN-BIT PIXELS UNDER MODERN LIGHT</a></h2><p class="post-meta"><time datetime="2026-10-06">October 6, 2026</time> · Dev blog · City Life Auto</p><p>Three days after the first build, the game stopped being flat tiles and became pixel art that takes light, shadow and weather. This is how a car in City Life Auto is drawn, and why.</p></article>
-<article><h2><a href="/news/day-one-a-city-in-nine-steps/">DAY ONE: A CITY IN NINE STEPS</a></h2><p class="post-meta"><time datetime="2026-10-03">October 3, 2026</time> · Dev blog · City Life Auto</p><p>City Life Auto's first build was planned as nine steps, from an empty server to a city with jobs, police and weather. This is what each step added, with screenshots taken that day.</p></article>
-<article><h2><a href="/news/neon-asteroids-two-phones-no-server/">NEON ASTEROIDS: TWO PHONES, NO SERVER</a></h2><p class="post-meta"><time datetime="2026-10-02">October 2, 2026</time> · Dev blog · Neon Asteroids</p><p>Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.</p></article>
-</div>
-</main>
-<footer><span>© 2026 Dead Baron</span><span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></span></footer>
+<nav class="tabs" aria-label="Kinds of post"><a href="/news/">Everything</a><a href="/news/patch-notes/">Patch notes</a><a href="/news/dev-blog/" aria-current="page">Dev blog</a></nav>
+<h2>Start here</h2>
+<ul class="cards">
+<li><a class="card" href="/news/city-life-auto-the-idea-and-how-it-grew/"><strong>City Life Auto: the idea, and how it grew</strong><span>A top-down crime game with a whole life in it, shared by a hundred players, that opens in a browser on an ordinary phone. This is the idea the game started from, the rules it has kept, and how it grew in twelve weeks.</span></a></li>
+</ul>
+<h2>All posts</h2>
+<ul class="ledger">
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-12-26">December 26, 2026</time></div><div><h3><a href="/news/city-life-auto-the-idea-and-how-it-grew/">City Life Auto: the idea, and how it grew</a></h3><p>A top-down crime game with a whole life in it, shared by a hundred players, that opens in a browser on an ordinary phone. This is the idea the game started from, the rules it has kept, and how it grew in twelve weeks.</p></div></li>
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-11-04">November 4, 2026</time></div><div><h3><a href="/news/what-you-carry-can-be-lost/">What you carry can be lost</a></h3><p>From its first day, City Life Auto has drawn a line between what you carry and what you have put away. This is why going down costs something, why logging off is not an escape, and why none of it is for sale.</p></div></li>
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-11-04">November 4, 2026</time></div><div><h3><a href="/news/teaching-without-a-tutorial/">Teaching without a tutorial</a></h3><p>The game once opened with a guided tour of the city. It was replaced by a train, one question and a goal of three steps. This is why the tour went, and what the first minutes are for.</p></div></li>
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-10-15">October 15, 2026</time></div><div><h3><a href="/news/the-world-three-times-over/">The world, three times over</a></h3><p>City Life Auto's world was built three times in its first two weeks: two islands, then a city re-laid at real size, then a whole region with a gulf, a desert and mountains. This is why, and what each version taught.</p></div></li>
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-10-06">October 6, 2026</time></div><div><h3><a href="/news/sixteen-bit-pixels-under-modern-light/">Sixteen-bit pixels under modern light</a></h3><p>Three days after the first build, the game stopped being flat tiles and became pixel art that takes light, shadow and weather. This is how a car in City Life Auto is drawn, and why.</p></div></li>
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-10-03">October 3, 2026</time></div><div><h3><a href="/news/day-one-a-city-in-nine-steps/">Day one: a city in nine steps</a></h3><p>City Life Auto's first build was planned as nine steps, from an empty server to a city with jobs, police and weather. This is what each step added, with screenshots taken that day.</p></div></li>
+<li><div class="when"><span class="kind devlog">Dev blog</span><br><time datetime="2026-10-02">October 2, 2026</time></div><div><h3><a href="/news/neon-asteroids-two-phones-no-server/">Two phones, no server: the test that came before City Life Auto</a></h3><p>Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.</p></div></li>
+</ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div><img src="/brand/emblem.png" width="124" height="85" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign" loading="lazy"><p>Dead Baron is a one-person game studio making the games its founder always wanted to play.</p></div>
+<div><h2>City Life Auto</h2><ul><li><a href="https://play.deadbaron.com/">Play free</a></li><li><a href="/games/city-life-auto/">About the game</a></li><li><a href="/guide/city-life-auto/">Guide</a></li><li><a href="/news/patch-notes/">Patch notes</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/press/">Press kit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h2>Small print</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/feed.xml">News feed</a></li></ul></div>
+<p class="legal">© 2026 Dead Baron</p>
+</div></footer>
 </body>
 </html>

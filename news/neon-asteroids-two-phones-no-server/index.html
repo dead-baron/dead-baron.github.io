@@ -2,20 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-6025128804101689">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Asteroids: two phones, no server - Neon Asteroids dev blog</title>
-<meta name="description" content="Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.">
+<title>Two phones, no server: the test that came before City Life Auto - Dead Baron dev blog</title>
+<meta name="description" content="Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.">
 <link rel="canonical" href="https://deadbaron.com/news/neon-asteroids-two-phones-no-server/">
 <meta property="og:site_name" content="Dead Baron">
-<meta property="og:title" content="Neon Asteroids: two phones, no server - Neon Asteroids dev blog">
-<meta property="og:description" content="Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.">
+<meta property="og:title" content="Two phones, no server: the test that came before City Life Auto - Dead Baron dev blog">
+<meta property="og:description" content="Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://deadbaron.com/news/neon-asteroids-two-phones-no-server/">
 <meta property="og:image" content="https://deadbaron.com/media/neon-asteroids-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/brand/icon-192.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="alternate" type="application/atom+xml" title="Dead Baron news" href="/feed.xml">
+<link rel="preload" href="/fonts/CLAPixel-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/SourceSans3-Text.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neon Asteroids: two phones, no server","description":"Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.","datePublished":"2026-10-02","dateModified":"2026-12-26","mainEntityOfPage":"https://deadbaron.com/news/neon-asteroids-two-phones-no-server/","image":"https://deadbaron.com/media/neon-asteroids-poster.jpg","author":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/about/"},"publisher":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/"}}</script>
+<script src="/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Two phones, no server: the test that came before City Life Auto","description":"Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.","datePublished":"2026-10-02","dateModified":"2026-12-26","mainEntityOfPage":"https://deadbaron.com/news/neon-asteroids-two-phones-no-server/","image":"https://deadbaron.com/media/neon-asteroids-poster.jpg","author":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/about/"},"publisher":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/"}}</script>
 <script>
   window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
@@ -26,28 +34,34 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM3S9WFT1C"></script>
 </head>
 <body>
-<header><a class="brand" href="/">DEAD BARON</a><nav><a href="/">HOME</a><a href="/games/city-life-auto/">CITY LIFE AUTO</a><a href="/guide/">GUIDES</a><a href="/news/" aria-current="page">NEWS</a><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a></nav></header>
-<main>
-<p class="crumbs"><a href="/news/">News</a> › <a href="/news/dev-blog/">Dev blog</a></p>
-<h1>NEON ASTEROIDS: TWO PHONES, NO SERVER</h1>
-<p class="post-meta"><time datetime="2026-10-02">October 2, 2026</time> · Neon Asteroids · <a href="/news/dev-blog/">Dev blog</a></p>
-<p class="lede">Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.</p>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Dead Baron, home"><img src="/brand/mark.png" width="54" height="43" alt=""><img class="word" src="/brand/wordmark.png" width="207" height="30" alt="Dead Baron"></a>
+<nav aria-label="Site"><a href="/games/city-life-auto/">City Life Auto</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/" aria-current="page">News</a><a href="/about/">Studio</a></nav>
+<a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a>
+</div></header>
+<main><div class="wrap read">
+<p class="crumbs"><a href="/news/">News</a> / <a href="/news/dev-blog/">Dev blog</a></p>
+<h1>Two phones, no server: the test that came before City Life Auto</h1>
+<p class="post-meta"><span class="kind devlog">Dev blog</span> &nbsp; <time datetime="2026-10-02">October 2, 2026</time></p>
+<p class="lede">Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.</p>
+<p>Dead Baron's games are meant to be free, and to stay free as more people play them. That only works if running them is cheap. So before anything big was built, a small game was made to find out how cheap multiplayer could get.</p>
+<figure><img class="shot" src="/media/neon-asteroids-poster.jpg" alt="The Neon Asteroids title card" width="960" height="720" loading="lazy"><figcaption>Neon Asteroids, the test.</figcaption></figure>
 <p><a href="/neon-asteroids/">Neon Asteroids</a> is a one-against-one arcade shooter in a single web page. There is no game server. When you play someone online, your two devices talk straight to each other. That keeps the lag low and the hosting bill at zero, and it turned out to be the hardest part of the game to get right.</p>
-<h2>WHY NO SERVER</h2>
+<h2>Why no server</h2>
 <p>A server is the simple way to make an online game: everyone connects to one machine and it relays everything. It also costs money every month and adds a round trip to every shot.</p>
 <p>Browsers can connect to each other directly, using the same technology video calls use. Two players a street apart, or an ocean apart, send their moves to each other and nowhere else. The catch is the introduction. Two phones cannot find each other on the internet without something to pass the first messages between them.</p>
-<h2>FIRST ATTEMPT: A PUBLIC MATCHMAKING SERVICE</h2>
+<h2>First attempt: a public matchmaking service</h2>
 <p>An early online version used a free public service to make that introduction. Then that service went down for everyone who used it, and the game's multiplayer went with it. A game that depends on one free server someone else runs is only up when that server is.</p>
-<h2>SECOND ATTEMPT: MANY RELAYS INSTEAD OF ONE</h2>
+<h2>Second attempt: many relays instead of one</h2>
 <p>The fix was to stop depending on any single machine. The game now makes its introductions through several public relays at once, so no one outage takes it down. Once the two devices have swapped their details, the relays drop out and the match runs directly between the players.</p>
 <p>A room is a four-character code. The letters and numbers that look alike are left out, so nobody has to ask whether that was a zero or an O. One player hosts and shares the code or an invite link, and the other joins.</p>
-<h2>THIRD PROBLEM: THE COPY ON YOUR PHONE</h2>
+<h2>Third problem: the copy on your phone</h2>
 <p>The next failure looked like a network fault and was not. One phone would say it could not reach matchmaking while the other said there was no such room.</p>
 <p>One of the two phones was running an older copy of the game, saved by its browser, and the two copies were looking for each other in different places. The game now carries a build stamp. It checks for a newer version every minute and whenever you come back to it, and shows a NEW VERSION READY button when it finds one.</p>
-<h2>FOURTH PROBLEM: NETWORKS THAT SAY NO</h2>
+<h2>Fourth problem: networks that say no</h2>
 <p>Some networks will not let two devices connect directly at all. For those there is a backup relay that carries the match traffic, which is slower but works.</p>
 <p>The game tests your network when the page loads, to decide whether it will need that relay. On iPads that test gave the wrong answer. Safari hides one of the details the test relied on, so iPads were treated as difficult networks and sent the slow way. The test now says &quot;unknown&quot; when it cannot tell, and every second connection attempt tries the relay anyway as a safety net.</p>
-<h2>WHO DECIDES WHAT</h2>
+<h2>Who decides what</h2>
 <p>With no server there is no referee, so the two players split the job:</p>
 <ul>
 <li>The host decides the world: the rocks, the saucers, the round clock and the score.</li>
@@ -55,7 +69,7 @@
 <li>The shooter decides whether a shot hit. That way a hit you saw land always counts, and nothing is counted twice.</li>
 </ul>
 <p>Positions are sent in the same units whatever the screen, so a phone and a widescreen monitor play the same field at the same speeds. The other ship is drawn about an eighth of a second in the past, between two known positions, which is why it glides instead of jumping.</p>
-<h2>THE SMALL THINGS THAT MADE IT DEPENDABLE</h2>
+<h2>The small things that made it dependable</h2>
 <ul>
 <li><strong>Quick Play that heals itself.</strong> Everyone looking for a match waits in one shared room. If you sit alone in it for twenty seconds, the game quietly leaves and comes back in, which clears most stuck searches without you pressing anything.</li>
 <li><strong>A lobby you can play in.</strong> While you wait there are rocks to shoot, and after twenty seconds a button offers a bot. If a real player turns up, the bot match is dropped.</li>
@@ -63,13 +77,19 @@
 <li><strong>A rematch both players agree to.</strong> Asking for a rematch does not start one. The other player has to accept.</li>
 <li><strong>A Network Test screen.</strong> It checks each link in the chain in about fifteen seconds and ends in plain words, with a report a tester can copy and send.</li>
 </ul>
-<h2>WHAT IT TAUGHT</h2>
+<h2>What it taught</h2>
 <p>Most of what looked like network trouble was something else: an old copy of the page, a test that misread one browser, a search that needed restarting. The cure each time was to make the problem visible, with a build number, a status line or a test screen, and then let the game fix it without being asked.</p>
 <p>City Life Auto went the other way and has a server that decides everything, because a shared city of a hundred players needs a referee. The habits came along with it: say what is wrong in plain words, and never leave a player on a stale copy.</p>
-<p><a class="btn" href="/neon-asteroids/">PLAY NEON ASTEROIDS</a></p>
-<p class="pager"><span></span><a href="/news/day-one-a-city-in-nine-steps/">Day one: a city in nine steps →</a></p>
-<p><a href="/news/dev-blog/">← All dev blog</a></p>
-</main>
-<footer><span>© 2026 Dead Baron</span><span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></span></footer>
+<p>The question the test started from came along too. City Life Auto is built the same way round: one modest server to start with, and room to grow it as players arrive, so the cost of running the game stays in step with the people playing it. A game that is cheap to run is a game that can stay free.</p>
+<nav class="pager" aria-label="More posts"><span></span><a href="/news/day-one-a-city-in-nine-steps/"><span>After this</span>Day one: a city in nine steps</a></nav>
+<p><a href="/news/dev-blog/">All dev blog</a></p>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div><img src="/brand/emblem.png" width="124" height="85" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign" loading="lazy"><p>Dead Baron is a one-person game studio making the games its founder always wanted to play.</p></div>
+<div><h2>City Life Auto</h2><ul><li><a href="https://play.deadbaron.com/">Play free</a></li><li><a href="/games/city-life-auto/">About the game</a></li><li><a href="/guide/city-life-auto/">Guide</a></li><li><a href="/news/patch-notes/">Patch notes</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/press/">Press kit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h2>Small print</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/feed.xml">News feed</a></li></ul></div>
+<p class="legal">© 2026 Dead Baron</p>
+</div></footer>
 </body>
 </html>
