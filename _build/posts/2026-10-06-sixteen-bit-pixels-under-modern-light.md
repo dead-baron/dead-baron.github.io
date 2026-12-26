@@ -2,14 +2,14 @@ title: Sixteen-bit pixels under modern light
 kind: devlog
 game: City Life Auto
 summary: Three days after the first build, the game stopped being flat tiles and became pixel art that takes light, shadow and weather. This is how a car in City Life Auto is drawn, and why.
-image: /media/cla/world/neon-strip-night.jpg
+image: /media/cla/play/neon-strip-rain.jpg
 updated: 2026-12-26
 
 The first build was drawn the way old top-down games were: flat tiles, painted-on shadows, roofs seen from straight above. On October 6 the whole game switched to a different way of drawing, and it is still drawn that way now.
 
 <div class="then-now">
 <figure><img class="shot" src="/media/cla/history/2026-10-03-neon-strip.jpg" alt="The Neon Strip in the first build: flat tiles seen from above" width="1280" height="720" loading="lazy"><figcaption>The Neon Strip on October 3.</figcaption></figure>
-<figure><img class="shot" src="/media/cla/world/neon-strip-night.jpg" alt="The Neon Strip at night in December: lit signs, lamps and their pools of light" width="1296" height="726" loading="lazy"><figcaption>The Neon Strip in December, after dark.</figcaption></figure>
+<figure><img class="shot" src="/media/cla/play/neon-strip-rain.jpg" alt="The Neon Strip at night in December, in the rain: lit signs, headlights and wet road" width="1280" height="720" loading="lazy"><figcaption>The Neon Strip in December, on a wet night.</figcaption></figure>
 </div>
 
 ## A model, not a drawing

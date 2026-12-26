@@ -209,25 +209,28 @@ ${table(['Shop', 'Stocks'], shops)}`, `${n} items, ${shops.length} shops`);
 // ---------------------------------------------------------------- the world in pictures
 // (the pictures: the game's tools/area-shot.mjs over the live world - how to remake them is in _build/README.md)
 function worldPage() {
+  // the game's own view, with its people, traffic and wildlife: stills from scenes filmed with the game's tools/capture.mjs
+  // (how to make more is in _build/README.md). Only the map is drawn from higher up.
   const PICS = [
-    ['world-map', 'The whole world on the game\'s own map', 'The whole world, as the map in the game draws it.'],
-    ['neon-strip-night', 'The Neon Strip after dark', 'The Neon Strip after dark.'],
-    ['market-square', 'Market Square in Midtown', 'Market Square, in Midtown.'],
-    ['old-town-market', 'Old Town Market on its cobbled square', "Old Town Market, on Old Town's cobbled square."],
-    ['waves-stadium', 'Waves Stadium from above', 'Waves Stadium, in the Stadium District.'],
-    ['north-point-harbor', 'North Point and its harbor', 'North Point, the harbor village on the north coast.'],
-    ['sunset-beach-pier', 'Sunset Beach and its pier', 'Sunset Beach and its pier.'],
-    ['redwood-falls', 'Redwood Creek Falls among the redwoods', 'Redwood Creek Falls, in Highland Woods.'],
-    ['giants-gate', "Giant's Gate, a redwood the road runs through", "Giant's Gate, the redwood you can drive through."],
-    ['summit-tarn', 'Summit Tarn in its ring of rock', 'Summit Tarn, high in the Granite Peaks.'],
-    ['egret-marsh-boardwalk', 'A boardwalk across the Egret Marsh', 'The Egret Marsh Boardwalk.'],
-    ['red-rock-arch', 'Red rock country in the desert', 'Red rock country, near the Red Rock Arch.'],
-    ['coral-cay-lagoon', 'A waterfall into a lagoon on Coral Cay', "Coral Cay's Inner Lagoon and its falls."],
-  ].filter((p) => existsSync(join(ROOT, 'media/cla/world', p[0] + '.jpg')));
-  const figs = PICS.map(([f, alt, cap]) => `<figure><img class="shot" src="/media/cla/world/${f}.jpg" alt="${esc(alt)} in City Life Auto" width="${f === 'world-map' ? 1600 : 1296}" height="${f === 'sunset-beach-pier' ? 732 : f === 'world-map' ? 980 : 726}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('\n');
-  wikiPage('world', 'The world in pictures', `City Life Auto is one city and the country round it: beach towns, a desert, redwood forests, mountains and islands. Here is the whole of it, and ${PICS.length - 1} places in it.`,
+    ['world/world-map', "The whole world on the game's own map", 'The whole world, as the map in the game draws it.', 1600, 980],
+    ['play/midtown-avenue', 'A taxi on a Midtown avenue between rooftops and a corner shop', 'A Midtown avenue at midday.'],
+    ['play/midtown-crossing', 'A boulevard in Midtown with its shops and planted median', 'A Midtown boulevard and its shops.'],
+    ['play/golden-hour-corner', 'A city street corner at golden hour', 'A corner in the city at golden hour.'],
+    ['play/neon-strip-start-line', 'Racers lined up on the Neon Strip at night in the rain', 'A wet night on the Neon Strip: a street race lines up.'],
+    ['play/night-market', 'The Lantern Lane Night Market on the Neon Strip', 'Lantern Lane Night Market, on the Neon Strip.'],
+    ['play/piazza-vecchia', 'A crowd dancing round the fountain on Piazza Vecchia', 'Dancing on Piazza Vecchia, in Old Town.'],
+    ['play/harbor-marina', 'Boats at the Harbor marina', 'The Harbor marina at noon.'],
+    ['play/sunset-beach-pier', 'Sunset Beach Pier at dusk', 'Sunset Beach Pier at dusk.'],
+    ['play/bay-speedboat', 'A speedboat and its wake on the bay', 'Out on the bay, off Sunset Beach.'],
+    ['play/valley-horseback', 'A rider on horseback beside a crop field at golden hour', 'On horseback in Willow Valley.'],
+    ['play/redwood-creek-falls', "Redwood Creek Falls among giant redwoods, a trapper's cabin beside it", 'Redwood Creek Falls, in Highland Woods.'],
+    ['play/summit-tarn', 'Summit Tarn in its ring of rock at dawn, wildflowers on the shore', 'Summit Tarn at dawn, high in the Granite Peaks.'],
+    ['play/macaw-cove', 'A waterfall into a turquoise lagoon at Macaw Cove', 'Macaw Cove and its falls.'],
+  ].filter((p) => existsSync(join(ROOT, 'media/cla', p[0] + '.jpg')));
+  const figs = PICS.map(([f, alt, cap, w = 1280, h = 720], k) => `<figure><img class="shot" src="/media/cla/${f}.jpg" alt="${esc(alt)}, in City Life Auto" width="${w}" height="${h}"${k ? ' loading="lazy"' : ''}><figcaption>${esc(cap)}</figcaption></figure>`).join('\n');
+  wikiPage('world', 'The world in pictures', `City Life Auto is one city and the country round it: beach towns, a farm valley, a desert, redwood forests, mountains and islands. Here is the whole of it on the map, and ${PICS.length - 1} places in it as the game shows them.`,
     `<p>Every place here can be reached in the game by road, rail, boat or on foot. How to get about is on the <a href="${BASE}getting-around/">getting around</a> page, and what each kind of place is for is on the <a href="${BASE}places/">places</a> page.</p>\n${figs}`,
-    `${PICS.length} pictures`, "These pictures are drawn by the game's own renderer from the live world, without its people and traffic.");
+    `${PICS.length} pictures`, "These pictures are the game's own view, taken in the live build.");
 }
 
 worldPage();

@@ -40,8 +40,8 @@ The places from the first two worlds were not thrown away. Each was moved to a s
 A region is not yet a place. In the week after the switch, every district was designed on its own: Midtown's long blocks and its elevated railway, the Neon Strip, Old Town's quay and piazza, the beach towns, the casino strip.
 
 <div class="then-now">
-<figure><img class="shot" src="/media/cla/world/old-town-market.jpg" alt="Old Town Market on its cobbled square" width="1296" height="726" loading="lazy"><figcaption>Old Town Market.</figcaption></figure>
-<figure><img class="shot" src="/media/cla/world/north-point-harbor.jpg" alt="North Point, a harbor village" width="1296" height="726" loading="lazy"><figcaption>North Point, on the north coast.</figcaption></figure>
+<figure><img class="shot" src="/media/cla/play/piazza-vecchia.jpg" alt="A crowd dancing round the fountain on Piazza Vecchia in Old Town" width="1280" height="720" loading="lazy"><figcaption>Piazza Vecchia, in Old Town.</figcaption></figure>
+<figure><img class="shot" src="/media/cla/play/redwood-creek-falls.jpg" alt="Redwood Creek Falls among giant redwoods" width="1280" height="720" loading="lazy"><figcaption>Redwood Creek Falls, in Highland Woods.</figcaption></figure>
 </div>
 
 ## What a big world costs

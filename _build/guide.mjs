@@ -21,11 +21,11 @@ const body = (s) => esc(s).replace(/\[\[(\w+)\]\]/g, (_, a) => `<kbd data-kb="${
 
 // a picture at the head of each section: [file under /media/cla/, what it shows]
 const PICS = {
-  around: ['world/market-square.jpg', 'Market Square in Midtown, in City Life Auto', 1296, 726],
-  activities: ['world/sunset-beach-pier.jpg', 'Sunset Beach and its pier, in City Life Auto', 1296, 732],
-  places: ['world/neon-strip-night.jpg', 'The Neon Strip after dark, in City Life Auto', 1296, 726],
-  earn: ['midtown.jpg', 'Midtown streets in City Life Auto', 912, 518],
-  property: ['world/north-point-harbor.jpg', 'North Point, a harbor village in City Life Auto', 1296, 726],
+  around: ['play/midtown-avenue.jpg', 'A taxi on a Midtown avenue, in City Life Auto', 1280, 720],
+  activities: ['play/piazza-vecchia.jpg', 'A crowd dancing round the fountain on Piazza Vecchia, in City Life Auto', 1280, 720],
+  places: ['play/neon-strip-start-line.jpg', 'The Neon Strip on a wet night, in City Life Auto', 1280, 720],
+  earn: ['play/midtown-crossing.jpg', 'A Midtown boulevard and its shops, in City Life Auto', 1280, 720],
+  property: ['play/valley-horseback.jpg', 'A rider on horseback in Willow Valley, in City Life Auto', 1280, 720],
 };
 const picOf = (id) => { const p = PICS[id]; if (!p || !existsSync(join(ROOT, 'media/cla', p[0]))) return ''; return `<p><img class="shot" src="/media/cla/${p[0]}" alt="${esc(p[1])}" width="${p[2]}" height="${p[3]}" loading="lazy"></p>\n`; };
 
@@ -64,7 +64,7 @@ if (existsSync(gp)) {
 write(BASE + 'getting-started/', guidePage({ slug: 'getting-started', title: 'Getting started', desc: 'Your first ten minutes in City Life Auto: arriving by train, the one question you are asked, your first car and what your phone is for.',
   lede: 'There is no download and no account form: open the game and you are in. This is what the first ten minutes look like, and where to go from there.',
   toc: [['arriving', 'Arriving'], ['phone', 'Your phone'], ['roads', 'Three roads, one character'], ['next', 'Where to go next']],
-  body: `<p><img class="shot" src="/media/cla/northshore-station.jpg" alt="Northshore Station and its platforms by the beach, in City Life Auto" width="912" height="518"></p>
+  body: `<p><img class="shot" src="/media/cla/play/midtown-avenue.jpg" alt="A taxi on a Midtown avenue, in City Life Auto" width="1280" height="720"></p>
 <h2 id="arriving">Arriving</h2>
 <p>A new character arrives by train at the station you choose and is asked one question: what brings you to town? Your answer sets your first goal - at most three short steps - and how you earn your first car: bought cheap at the station's used lot, or taken from the alley behind it. Every hint fades on its own and can be skipped. After that the city is yours.</p>
 <h2 id="phone">Your phone</h2>

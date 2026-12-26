@@ -3,11 +3,11 @@ kind: patch
 game: City Life Auto
 summary: A pass over every district, every business and home turned to face the camera, casino games played at the table, and a long run of phone performance work that ended at 60 frames a second.
 updated: 2026-12-26
-image: /media/cla/world/neon-strip-night.jpg
+image: /media/cla/play/neon-strip-start-line.jpg
 
 The last full week before the beta. The headline changes are in [getting City Life Auto ready for the open beta](/news/getting-ready-for-the-open-beta/); these are the notes in full.
 
-![The Neon Strip after dark](/media/cla/world/neon-strip-night.jpg "The Neon Strip after dark.")
+![Racers lined up on the Neon Strip at night in the rain](/media/cla/play/neon-strip-start-line.jpg "A wet night on the Neon Strip.")
 
 ## The districts
 
