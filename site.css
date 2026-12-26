@@ -156,11 +156,22 @@ a.card img { display: block; width: calc(100% + 32px); max-width: none; margin: 
 @media (min-width: 720px) { .bench { grid-template-columns: 300px minmax(0, 1fr); } }
 
 /* ---- a game's page ---- */
-.keyfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 28px; margin: 34px 0 8px; }
+.keyfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 28px; }
 .keyfacts div { margin: 0; }
 .keyfacts dt { font: 700 16px/24px var(--px); color: var(--gold); }
 .keyfacts dd { margin: 0; color: var(--bone); }
+.game { margin-top: 34px; }
+.game-side .keyfacts { margin: 0; }
+.game-side .actions { margin: 20px 0 30px; }
+@media (min-width: 1040px) {
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 56px; align-items: start; }
+  .game-side { grid-column: 2; grid-row: 1; position: sticky; top: 16px; }
+  .game-side .keyfacts { grid-template-columns: minmax(0, 1fr); }
+  .game-side .actions { flex-direction: column; align-items: stretch; text-align: center; }
+  .game .prose { grid-column: 1; grid-row: 1; }
+}
 .prose > :where(p, ul, ol, h2, h3, .note, .table-wrap) { max-width: var(--read); }
+.prose > :first-child { margin-top: 0; }
 .prose > p:has(> .shot) { max-width: 912px; }
 
 /* ---- posts: the ledger of news, and a post's page ---- */

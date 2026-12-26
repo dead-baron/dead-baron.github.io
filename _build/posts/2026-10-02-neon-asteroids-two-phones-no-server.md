@@ -1,9 +1,10 @@
-title: Neon Asteroids: two phones, no server
+title: Two phones, no server: the test that came before City Life Auto
 kind: devlog
-game: Neon Asteroids
-summary: Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.
+summary: Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.
 image: /media/neon-asteroids-poster.jpg
 updated: 2026-12-26
+
+Dead Baron's games are meant to be free, and to stay free as more people play them. That only works if running them is cheap. So before anything big was built, a small game was made to find out how cheap multiplayer could get.
 
 [Neon Asteroids](/neon-asteroids/) is a one-against-one arcade shooter in a single web page. There is no game server. When you play someone online, your two devices talk straight to each other. That keeps the lag low and the hosting bill at zero, and it turned out to be the hardest part of the game to get right.
 
@@ -58,3 +59,5 @@ Positions are sent in the same units whatever the screen, so a phone and a wides
 Most of what looked like network trouble was something else: an old copy of the page, a test that misread one browser, a search that needed restarting. The cure each time was to make the problem visible, with a build number, a status line or a test screen, and then let the game fix it without being asked.
 
 City Life Auto went the other way and has a server that decides everything, because a shared city of a hundred players needs a referee. The habits came along with it: say what is wrong in plain words, and never leave a player on a stale copy.
+
+The question the test started from came along too. City Life Auto is built the same way round: one modest server to start with, and room to grow it as players arrive, so the cost of running the game stays in step with the people playing it. A game that is cheap to run is a game that can stay free.

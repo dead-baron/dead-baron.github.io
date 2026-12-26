@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-6025128804101689">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Asteroids: two phones, no server - Neon Asteroids dev blog</title>
-<meta name="description" content="Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.">
+<title>Two phones, no server: the test that came before City Life Auto - Dead Baron dev blog</title>
+<meta name="description" content="Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.">
 <link rel="canonical" href="https://deadbaron.com/news/neon-asteroids-two-phones-no-server/">
 <meta property="og:site_name" content="Dead Baron">
-<meta property="og:title" content="Neon Asteroids: two phones, no server - Neon Asteroids dev blog">
-<meta property="og:description" content="Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.">
+<meta property="og:title" content="Two phones, no server: the test that came before City Life Auto - Dead Baron dev blog">
+<meta property="og:description" content="Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://deadbaron.com/news/neon-asteroids-two-phones-no-server/">
 <meta property="og:image" content="https://deadbaron.com/media/neon-asteroids-poster.jpg">
@@ -22,7 +22,7 @@
 <link rel="preload" href="/fonts/CLAPixel-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/SourceSans3-Text.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neon Asteroids: two phones, no server","description":"Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.","datePublished":"2026-10-02","dateModified":"2026-12-26","mainEntityOfPage":"https://deadbaron.com/news/neon-asteroids-two-phones-no-server/","image":"https://deadbaron.com/media/neon-asteroids-poster.jpg","author":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/about/"},"publisher":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Two phones, no server: the test that came before City Life Auto","description":"Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.","datePublished":"2026-10-02","dateModified":"2026-12-26","mainEntityOfPage":"https://deadbaron.com/news/neon-asteroids-two-phones-no-server/","image":"https://deadbaron.com/media/neon-asteroids-poster.jpg","author":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/about/"},"publisher":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/"}}</script>
 <script>
   window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
@@ -40,9 +40,10 @@
 </div></header>
 <main><div class="wrap read">
 <p class="crumbs"><a href="/news/">News</a> / <a href="/news/dev-blog/">Dev blog</a></p>
-<h1>Neon Asteroids: two phones, no server</h1>
-<p class="post-meta"><span class="kind devlog">Dev blog</span> &nbsp; <time datetime="2026-10-02">October 2, 2026</time> &nbsp; Neon Asteroids</p>
-<p class="lede">Neon Asteroids connects two players' devices directly to each other, with no game server in between. Getting that to work on real phones, on real home networks, took several tries. This is what failed and what finally held.</p>
+<h1>Two phones, no server: the test that came before City Life Auto</h1>
+<p class="post-meta"><span class="kind devlog">Dev blog</span> &nbsp; <time datetime="2026-10-02">October 2, 2026</time></p>
+<p class="lede">Before City Life Auto there was a question: can a multiplayer game be free to play and cost almost nothing to run? Neon Asteroids was the test. It connects two players' devices directly, with no game server in between, and getting that to work on real phones took several tries.</p>
+<p>Dead Baron's games are meant to be free, and to stay free as more people play them. That only works if running them is cheap. So before anything big was built, a small game was made to find out how cheap multiplayer could get.</p>
 <p><a href="/neon-asteroids/">Neon Asteroids</a> is a one-against-one arcade shooter in a single web page. There is no game server. When you play someone online, your two devices talk straight to each other. That keeps the lag low and the hosting bill at zero, and it turned out to be the hardest part of the game to get right.</p>
 <h2>Why no server</h2>
 <p>A server is the simple way to make an online game: everyone connects to one machine and it relays everything. It also costs money every month and adds a round trip to every shot.</p>
@@ -77,7 +78,7 @@
 <h2>What it taught</h2>
 <p>Most of what looked like network trouble was something else: an old copy of the page, a test that misread one browser, a search that needed restarting. The cure each time was to make the problem visible, with a build number, a status line or a test screen, and then let the game fix it without being asked.</p>
 <p>City Life Auto went the other way and has a server that decides everything, because a shared city of a hundred players needs a referee. The habits came along with it: say what is wrong in plain words, and never leave a player on a stale copy.</p>
-<p class="actions"><a class="btn quiet" href="/neon-asteroids/">Play Neon Asteroids</a></p>
+<p>The question the test started from came along too. City Life Auto's server is sized to the players it has and grows with them, so the cost of running the game stays in step with the people playing it. A game that is cheap to run is a game that can stay free.</p>
 <nav class="pager" aria-label="More posts"><span></span><a href="/news/day-one-a-city-in-nine-steps/"><span>After this</span>Day one: a city in nine steps</a></nav>
 <p><a href="/news/dev-blog/">All dev blog</a></p>
 </div></main>

@@ -10,11 +10,35 @@ says what is live: never generate from a branch that has not been merged.
 
 | Tool | Writes | From |
 |---|---|---|
-| `build.mjs` | `/news/<slug>/`, `/news/`, `/news/patch-notes/`, `/news/dev-blog/`, `feed.xml`, `sitemap.xml` | `_build/posts/*.md` |
-| `guide.mjs --game` | `/guide/city-life-auto/` and its seven sections, `/guide/`, the controls table on the game's page | the game's in-game Guide (`shared/guide.js`) |
-| `wiki.mjs --game` | `/guide/city-life-auto/world/`, `vehicles/`, `weapons/`, `fish/`, `item-list/`, the vehicle pictures | the game's data (`shared/vehicles.js`, `items.js`, `fish.js`) and its renderer |
+| `build.mjs` | `/news/<slug>/`, `/news/`, `/news/patch-notes/`, `/news/dev-blog/`, `feed.xml`, `sitemap.xml`, and every page in `_build/pages/` (the home page, About, the game's page, Contact, Privacy, Terms, the Neon Asteroids how-to) | `_build/posts/*.md`, `_build/pages/*.html` |
+| `guide.mjs --game` | the City Life Auto guide: its home, Getting started, Controls and a page for each section of the in-game Guide; `/guide/`; the controls table in `_build/pages/games--city-life-auto.html` | the game's in-game Guide and controls |
+| `wiki.mjs --game` | the guide's data pages (`world/`, `vehicles/`, `weapons/`, `fish/`, `item-list/`), `a-z/`, the vehicle pictures | the game's data tables and renderer |
+| `all.mjs --game` | all of the above, in order | |
 
-`build.mjs` needs nothing but Node. Run it after adding or changing a post.
+`lib.mjs` is the frame every page shares (the head, the header with the logo, City Life Auto's own bar, the footer).
+`wikipages.mjs` is the guide's tree, its side menu and its frame: a guide page is added there once.
+
+## The look
+
+One stylesheet, `site.css`, with two looks. The studio's pages are charcoal with the colours of the Dead Baron emblem
+(`brand/`: `emblem.png` is the owner's pixel emblem at its true 124 x 85, `mark.png` its head, `wordmark.png` the
+two-tone wordmark; all shown with `image-rendering: pixelated` at whole multiples). City Life Auto's pages
+(`theme: cla`) wear the game's own navy panels with a gold rim, and its bar under the header.
+Type: CLA Pixel, the game's own face (`fonts/CLAPixel-*.woff`), for headings and buttons, only at 16, 24, 32, 40 or
+48 px so its pixels land on whole pixels; Source Sans 3 (`fonts/`, Open Font License, a Latin subset) for reading.
+Corners are square and shadows are hard. Headings are written in sentence case. No link ends in an arrow.
+
+## A page kept by hand
+
+`_build/pages/<name>.html` starts with a comment of `key: value` lines - `path`, `title`, `desc`, and if wanted `image`,
+`theme` (`cla`), `bar` (which of the game's bar is current), `width` (`read` for a reading column), `current`,
+`robots` - then the page's own HTML. `<!-- LATEST -->` becomes the four newest posts. Edit the file, run `build.mjs`.
+
+## Films
+
+`media/city-life-auto-trailer.mp4` is the game's title - the neon sign switching on over the living skyline - filmed
+from the game's own page a frame at a time (1920 x 1080, 60 fps), so it is steady whatever machine films it. The
+game's `tools/capture.mjs` films staged scenes of play the same way; clips for posts go in `media/cla/clips/`.
 
 ## A post
 
