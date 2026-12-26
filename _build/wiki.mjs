@@ -1,0 +1,214 @@
+// The City Life Auto guide's data pages: vehicles (with pictures drawn by the game's own renderer), weapons, fish, items.
+// Every number is read from the live game's tables, so a page says what the game does today.
+//   node _build/wiki.mjs --game /path/to/the/live/game [--no-pictures]
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { ROOT, esc, money, page, write, gameRoot } from './lib.mjs';
+import { DATA_PAGES } from './wikipages.mjs';
+import { png, lit, scale } from './png.mjs';
+
+const GAME = gameRoot();
+const U = (p) => pathToFileURL(resolve(GAME, p)).href;
+const { VEHICLES } = await import(U('shared/vehicles.js'));
+try { await import(U('shared/vehicles2.js')); } catch { /* an older game: one lot of vehicles */ }
+const items = await import(U('shared/items.js'));
+const fish = await import(U('shared/fish.js'));
+const { TILE } = await import(U('shared/constants.js'));
+const { ITEMS, WEAPONS, SHOPS, ITEM_CATS, itemCat } = items;
+
+const BASE = '/guide/city-life-auto/';
+const META = Object.fromEntries(DATA_PAGES.map((d) => [d.slug, d]));
+const table = (head, rows) => `<div class="table-wrap"><table>\n<tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>\n${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</table></div>`;
+const metres = (px) => Math.round(px / TILE);
+const out10 = (v, top) => Math.max(1, Math.round((v / top) * 10));
+
+// where a thing is sold: id -> [[shop's name, price, how many]]
+const SOLD = { item: new Map(), weapon: new Map(), ammo: new Map(), vehicle: new Map() };
+for (const s of Object.values(SHOPS)) for (const b of s.buy || []) {
+  if (!SOLD[b.kind]) continue;
+  const name = s.title.replace(/ \(.*\)$/, '').replace(/ - .*$/, '');
+  const price = b.price ?? (b.kind === 'vehicle' ? VEHICLES[b.id]?.price : undefined);
+  if (!SOLD[b.kind].has(b.id)) SOLD[b.kind].set(b.id, []);
+  if (!SOLD[b.kind].get(b.id).some((x) => x[0] === name)) SOLD[b.kind].get(b.id).push([name, price, b.qty || 1]);
+}
+const soldAt = (kind, id, each = true) => {
+  const l = SOLD[kind].get(id);
+  if (!l) return '-';
+  return l.slice(0, 3).map(([n, p, q]) => `${esc(n)}${p !== undefined ? ` (${money(p)}${q > 1 && each ? ` for ${q}` : ''})` : ''}`).join(', ') + (l.length > 3 ? ` and ${l.length - 3} more` : '');
+};
+
+function wikiPage(slug, h1, lede, main, count, note = "These tables are written from the game's own data each time the game updates, so the numbers here are the ones the game uses.") {
+  const d = META[slug], k = DATA_PAGES.indexOf(d), prev = DATA_PAGES[k - 1], next = DATA_PAGES[k + 1];
+  write(BASE + slug + '/', page({
+    title: `${h1} - City Life Auto guide`, desc: d.blurb.slice(0, 155), path: BASE + slug + '/', image: '/media/og-image.jpg', type: 'article', current: '/guide/',
+    main: `<p class="crumbs"><a href="/guide/">Guides</a> › <a href="${BASE}">City Life Auto</a> › ${esc(d.title)}</p>
+<h1>${esc(h1.toUpperCase())}</h1>
+<p class="lede">${lede}</p>
+<p class="note">${note}</p>
+${main}
+<p class="pager">${prev ? `<a href="${BASE}${prev.slug}/">← ${esc(prev.title)}</a>` : `<a href="${BASE}">← The guide</a>`}${next ? `<a href="${BASE}${next.slug}/">${esc(next.title)} →</a>` : `<a href="${BASE}">The guide →</a>`}</p>
+<p><a class="btn btn-cla" href="https://play.deadbaron.com/">PLAY CITY LIFE AUTO FREE</a></p>`,
+  }));
+  console.log(`${slug}: ${count}`);
+}
+
+// ---------------------------------------------------------------- vehicles
+const NOPIC = process.argv.includes('--no-pictures');
+const PIC_DIR = join(ROOT, 'media/cla/wiki/vehicles');
+let actors = null, aircraft = null;
+async function loadArt() {
+  actors = await import(U('client/art2/game/actors.js'));
+  actors.setArtPx(2); actors.setActorBudget({ modelMB: 120 });   // the game's own art pixel: 2 world px
+  if (actors.artFrom) actors.artFrom({ fleet: () => import(U('client/art2/fleet.js')), horse: () => import(U('client/art2/horse.js')) });
+  await actors.loadArt?.();
+  try { aircraft = await import(U('client/art2/aircraft.js')); } catch { aircraft = null; }
+}
+const NICE = [0, 1, 4, 6, 5, 9, 7, 2, 8, 13, 12, 3];   // paints, so neighbours in a list differ
+function pictureOf(def, k) {
+  if (NOPIC) return existsSync(join(PIC_DIR, def.id + '.png'));
+  let g = null;
+  try {
+    if (def.kind === 'air' && aircraft?.TYPES?.[def.id]) g = aircraft.bodySprite(def.id, 3, 32, 2, 2);
+    else g = actors.vehicleSprite({ m: def.i, vr: 0, p: NICE[k % NICE.length] }, {}, 3, 32);
+  } catch (e) { console.log('  no picture of', def.id, String(e.message || e).slice(0, 80)); }
+  if (!g || !g.w || !g.h) return false;
+  const S = 3, im = scale(lit(g), g.w, g.h, S);
+  writeFileSync(join(PIC_DIR, def.id + '.png'), png(g.w * S, g.h * S, im));
+  return [g.w * S, g.h * S];
+}
+
+async function vehicles() {
+  if (!NOPIC) { mkdirSync(PIC_DIR, { recursive: true }); await loadArt(); }
+  const all = Object.values(VEHICLES).filter((d) => d.name && !d.hidden);
+  const groups = [
+    ['Cars and trucks you can buy', (d) => d.kind === 'car' && d.price],
+    ['Motorcycles', (d) => d.kind === 'bike' && !d.pedal && d.id !== 'horse' && d.price],
+    ['Bicycles, boards and other small rides', (d) => d.kind === 'bike' && (d.pedal || d.id === 'horse') && d.price],
+    ['Boats', (d) => d.kind === 'boat' && d.price],
+    ['Aircraft', (d) => d.kind === 'air'],
+    ['Work, service and emergency vehicles', (d) => d.kind !== 'air' && !d.price],
+  ];
+  let n = 0, k = 0; const parts = [], toc = [];
+  for (const [name, pick] of groups) {
+    const list = all.filter(pick).sort((a, b) => (a.price || 1e9) - (b.price || 1e9) || a.name.localeCompare(b.name));
+    if (!list.length) continue;
+    const topV = Math.max(...list.map((d) => d.max)), topA = Math.max(...list.map((d) => d.accel));
+    const id = name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+    toc.push(`<a href="#${id}">${esc(name)}</a>`);
+    const cards = list.map((d) => {
+      const pic = pictureOf(d, k++); n++;
+      const img = pic ? `<img class="veh" src="/media/cla/wiki/vehicles/${d.id}.png" alt="${esc(d.name)} in City Life Auto"${Array.isArray(pic) ? ` width="${pic[0]}" height="${pic[1]}"` : ''} loading="lazy">` : '';
+      const stats = [`Speed ${out10(d.max, topV)}/10`, `Acceleration ${out10(d.accel, topA)}/10`, `Toughness ${d.hp}`, `${d.seats} seat${d.seats === 1 ? '' : 's'}`].join(' · ');
+      return `<div class="card veh-card">${img}<strong>${esc(d.name)}</strong><span class="price">${d.price ? money(d.price) : 'Not for sale'}</span><span>${stats}</span>${d.blurb ? `<em>${esc(d.blurb[0].toUpperCase() + d.blurb.slice(1))}.</em>` : ''}</div>`;
+    }).join('\n');
+    parts.push(`<h2 id="${id}">${esc(name.toUpperCase())}</h2>\n<p class="note">${list.length} here. Speed and acceleration are out of 10 against the best in this group; toughness is how much damage it takes.</p>\n<div class="cards veh-cards">\n${cards}\n</div>`);
+  }
+  const dealers = [...new Set(Object.values(SHOPS).filter((s) => (s.buy || []).some((b) => b.kind === 'vehicle')).map((s) => s.title.replace(/ - .*$/, '')))];
+  wikiPage('vehicles', 'Vehicles', `City Life Auto has ${n} vehicles, from a pedal bike to a gunship. This page lists every one, drawn by the game itself, with its price and how it drives.`,
+    `<nav class="toc"><strong>On this page:</strong> ${toc.join(' · ')}</nav>
+<p>Vehicles are bought at ${dealers.map(esc).join(', ').replace(/, ([^,]*)$/, ' and $1')}. A vehicle you own is kept in your garage and can be insured. Anything else on the street can be taken, at the risk of someone seeing you do it. How buying, garages and insurance work is on the <a href="${BASE}property/">homes, vehicles and property</a> page.</p>
+${parts.join('\n')}`, `${n} vehicles`);
+}
+
+// ---------------------------------------------------------------- weapons
+function weapons() {
+  const all = Object.values(WEAPONS).filter((w) => w.name && w.type !== 'boomtest');
+  const groups = [
+    ['Fists and melee', (w) => w.type === 'melee'],
+    ['Guns and bows', (w) => w.type === 'gun' || w.type === 'bow'],
+    ['Explosives and heavy weapons', (w) => ['rocket', 'grenade', 'flame', 'deploy'].includes(w.type)],
+    ['Less-lethal, sprays and tools', (w) => ['taser', 'spray', 'tool'].includes(w.type)],
+  ];
+  const parts = []; let n = 0;
+  for (const [name, pick] of groups) {
+    const list = all.filter(pick); if (!list.length) continue; n += list.length;
+    const rows = list.map((w) => [
+      `<strong>${esc(w.name)}</strong>${w.illegal ? '<br><span class="tagx">Illegal to carry</span>' : ''}${w.nonLethal ? '<br><span class="tagx">Non-lethal</span>' : ''}`,
+      w.dmg ? `${w.dmg}${w.pellets ? ` x ${w.pellets}` : ''}` : '-',
+      w.range ? `${metres(w.range)} m` : '-',
+      w.cd ? (1 / w.cd).toFixed(1) : '-',
+      w.mag ?? '-',
+      soldAt('weapon', w.id),
+    ]);
+    parts.push(`<h2>${esc(name.toUpperCase())}</h2>\n${table(['Weapon', 'Damage', 'Reach', 'Uses a second', 'Magazine', 'Sold at'], rows)}`);
+  }
+  wikiPage('weapons', 'Weapons', `The ${n} weapons in City Life Auto, from bare fists to a bazooka, with the numbers the game uses for each.`,
+    `<p>Damage is out of an ordinary person's 100 health; a shotgun's is per pellet. Reach is in metres - a metre is one tile of the map. If you are arrested, illegal weapons are taken for good and legal ones are sent to your stash. How the police respond to what you do with them is on <a href="${BASE}the-law/">the law</a> page.</p>
+${parts.join('\n')}`, `${n} weapons`);
+}
+
+// ---------------------------------------------------------------- fish
+function fishPage() {
+  const { FISH, RARITY, WATER_NAME, BAITS, RODS, fishValue } = fish;
+  const WHEN = { any: 'Any time', day: 'By day', dusk: 'Dawn and dusk', night: 'At night' };
+  const water = (w) => (WATER_NAME[w] || w).replace(/^(a|the) /, '');
+  const baitFor = (f) => Object.entries(BAITS).filter(([, b]) => [...b.eats].some((c) => f.eats.includes(c))).sort((a, b) => b[1].x - a[1].x).slice(0, 2).map(([id]) => ITEMS[id]?.name || id);
+  const list = [...FISH].sort((a, b) => a.rare - b.rare || a.name.localeCompare(b.name));
+  const parts = [];
+  for (let r = 1; r < RARITY.length; r++) {
+    const of = list.filter((f) => f.rare === r); if (!of.length) continue;
+    parts.push(`<h2 id="${RARITY[r].toLowerCase()}">${RARITY[r].toUpperCase()} FISH</h2>\n` + table(['Fish', 'Where', 'When', 'Bait', 'Weight', 'Sells for'], of.map((f) => [
+      `<strong>${esc(f.name)}</strong>`, esc(f.waters.map(water).join(', ')), WHEN[f.when] || esc(f.when), esc(baitFor(f).join(', ') || '-'),
+      `${f.lb[0]}-${f.lb[1]} lb`, `${money(fishValue(f, f.lb[0]))}-${money(fishValue(f, f.lb[1]))}`,
+    ])));
+  }
+  const rods = table(['Rod', 'Made for fish up to', 'Best in', 'Sold at'], Object.entries(RODS).map(([id, r]) => [`<strong>${esc(r.name)}</strong>`, `${r.lb} lb`, esc((r.best || []).map(water).join(', ') || 'anywhere'), soldAt('weapon', id) !== '-' ? soldAt('weapon', id) : soldAt('item', id)]));
+  const baits = table(['Bait', 'Sold at'], Object.keys(BAITS).map((id) => [`<strong>${esc(ITEMS[id]?.name || id)}</strong>`, soldAt('item', id)]));
+  wikiPage('fish', 'Fish, bait and rods', `There are ${FISH.length} kinds of fish in City Life Auto's ponds, rivers, reefs and open sea. This is where each one lives, when it bites, what it takes and what it is worth.`,
+    `<nav class="toc"><strong>On this page:</strong> ${RARITY.slice(1).map((r) => `<a href="#${r.toLowerCase()}">${r}</a>`).join(' · ')} · <a href="#rods">Rods</a> · <a href="#bait">Bait</a></nav>
+<p>A fish sells by its weight: the heavier the catch, the nearer the top of its range. Each kind takes certain baits, and each fish hooked uses one. A rod is made for fish up to a weight - hook one half as heavy again and the line snaps. How to cast, hook and land a fish is under fishing on the <a href="${BASE}activities/">activities</a> page.</p>
+${parts.join('\n')}
+<h2 id="rods">RODS</h2>
+${rods}
+<h2 id="bait">BAIT</h2>
+${baits}`, `${FISH.length} fish`);
+}
+
+// ---------------------------------------------------------------- items
+function itemsPage() {
+  const does = (it) => [it.heal ? `Heals ${it.heal}` : '', it.stopBleed ? 'Stops bleeding' : '', it.stamina ? 'Restores stamina' : '', it.illegal ? 'Illegal to carry' : '', it.protected ? 'Protected species' : '', it.legendary ? 'Legendary' : ''].filter(Boolean).join(', ') || '-';
+  const parts = [], toc = []; let n = 0;
+  for (const c of ITEM_CATS) {
+    const of = Object.entries(ITEMS).filter(([id, it]) => it.name && itemCat(id) === c.id).sort((a, b) => a[1].name.localeCompare(b[1].name));
+    if (!of.length) continue; n += of.length;
+    toc.push(`<a href="#${c.id}">${esc(c.name)}</a>`);
+    parts.push(`<h2 id="${c.id}">${esc(c.name.toUpperCase())}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)])));
+  }
+  const shops = Object.values(SHOPS).filter((s) => (s.buy || []).length).map((s) => [`<strong>${esc(s.title)}</strong>`, esc([...new Set(s.buy.map((b) => (b.kind === 'vehicle' ? VEHICLES[b.id]?.name : b.kind === 'weapon' ? WEAPONS[b.id]?.name : b.kind === 'ammo' ? `${WEAPONS[b.id]?.name || b.id} ammunition` : ITEMS[b.id]?.name)).filter(Boolean))].slice(0, 8).join(', ')) + (s.buy.length > 8 ? ` and more` : '')]);
+  wikiPage('item-list', 'Items and shops', `The ${n} things a character can carry in City Life Auto, by kind: what each does, what it sells for and which shops stock it.`,
+    `<nav class="toc"><strong>On this page:</strong> ${toc.join(' · ')} · <a href="#shops">Shops</a></nav>
+<p>"Sells for" is what a shop that takes the item pays you. Healing is out of a person's 100 health. What the main kinds of item are for is on the <a href="${BASE}items/">items and gear</a> page of the guide.</p>
+${parts.join('\n')}
+<h2 id="shops">SHOPS AND WHAT THEY STOCK</h2>
+${table(['Shop', 'Stocks'], shops)}`, `${n} items, ${shops.length} shops`);
+}
+
+// ---------------------------------------------------------------- the world in pictures
+// (the pictures: the game's tools/area-shot.mjs over the live world - how to remake them is in _build/README.md)
+function worldPage() {
+  const PICS = [
+    ['neon-strip-night', 'The Neon Strip after dark', 'The Neon Strip after dark.'],
+    ['market-square', 'Market Square in Midtown', 'Market Square, in Midtown.'],
+    ['old-town-market', 'Old Town Market on its cobbled square', "Old Town Market, on Old Town's cobbled square."],
+    ['waves-stadium', 'Waves Stadium from above', 'Waves Stadium, in the Stadium District.'],
+    ['north-point-harbor', 'North Point and its harbor', 'North Point, the harbor village on the north coast.'],
+    ['sunset-beach-pier', 'Sunset Beach and its pier', 'Sunset Beach and its pier.'],
+    ['redwood-falls', 'Redwood Creek Falls among the redwoods', 'Redwood Creek Falls, in Highland Woods.'],
+    ['giants-gate', "Giant's Gate, a redwood the road runs through", "Giant's Gate, the redwood you can drive through."],
+    ['summit-tarn', 'Summit Tarn in its ring of rock', 'Summit Tarn, high in the Granite Peaks.'],
+    ['egret-marsh-boardwalk', 'A boardwalk across the Egret Marsh', 'The Egret Marsh Boardwalk.'],
+    ['red-rock-arch', 'Red rock country in the desert', 'Red rock country, near the Red Rock Arch.'],
+    ['coral-cay-lagoon', 'A waterfall into a lagoon on Coral Cay', "Coral Cay's Inner Lagoon and its falls."],
+  ].filter((p) => existsSync(join(ROOT, 'media/cla/world', p[0] + '.jpg')));
+  const figs = PICS.map(([f, alt, cap]) => `<figure><img class="shot" src="/media/cla/world/${f}.jpg" alt="${esc(alt)} in City Life Auto" width="1296" height="${f === 'sunset-beach-pier' ? 732 : 726}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('\n');
+  wikiPage('world', 'The world in pictures', `City Life Auto is one city and the country round it: beach towns, a desert, redwood forests, mountains and islands. These are ${PICS.length} places in it.`,
+    `<p>Every place here can be reached in the game by road, rail, boat or on foot. How to get about is on the <a href="${BASE}getting-around/">getting around</a> page, and what each kind of place is for is on the <a href="${BASE}places/">places</a> page.</p>\n${figs}`,
+    `${PICS.length} pictures`, "These pictures are drawn by the game's own renderer from the live world, without its people and traffic.");
+}
+
+worldPage();
+await vehicles();
+weapons();
+fishPage();
+itemsPage();
