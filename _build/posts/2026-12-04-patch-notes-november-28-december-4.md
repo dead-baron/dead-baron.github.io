@@ -7,7 +7,7 @@ image: /media/cla/play/neon-strip-start-line.jpg
 
 The last full week before the beta. The headline changes are in [getting City Life Auto ready for the open beta](/news/getting-ready-for-the-open-beta/); these are the notes in full.
 
-![Racers lined up on the Neon Strip at night in the rain](/media/cla/play/neon-strip-start-line.jpg "A wet night on the Neon Strip.")
+![Racers on the Neon Strip at night in the rain](/media/cla/play/neon-strip-start-line.jpg "A wet night on the Neon Strip.")
 
 ## The districts
 
