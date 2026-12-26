@@ -241,7 +241,7 @@ function worldPage() {
     ['play/midtown-avenue', 'A taxi on a Midtown avenue between rooftops and a corner shop', 'A Midtown avenue at midday.'],
     ['play/midtown-crossing', 'A boulevard in Midtown with its shops and planted median', 'A Midtown boulevard and its shops.'],
     ['play/golden-hour-corner', 'A city street corner at golden hour', 'A corner in the city at golden hour.'],
-    ['play/neon-strip-start-line', 'Racers lined up on the Neon Strip at night in the rain', 'A wet night on the Neon Strip: a street race lines up.'],
+    ['play/neon-strip-start-line', 'Racers on the Neon Strip at night in the rain', 'A wet night on the Neon Strip: a street race goes by.'],
     ['play/night-market', 'The Lantern Lane Night Market on the Neon Strip', 'Lantern Lane Night Market, on the Neon Strip.'],
     ['play/piazza-vecchia', 'A crowd dancing round the fountain on Piazza Vecchia', 'Dancing on Piazza Vecchia, in Old Town.'],
     ['play/harbor-marina', 'A seaplane moored at the Harbor marina', 'The Harbor marina at noon.'],
