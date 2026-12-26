@@ -16,6 +16,7 @@ const items = await import(U('shared/items.js'));
 const fish = await import(U('shared/fish.js'));
 const { TILE } = await import(U('shared/constants.js'));
 const { ITEMS, WEAPONS, SHOPS, ITEM_CATS, itemCat } = items;
+let SKATEBOARD_PRICE = 0; try { ({ SKATEBOARD_PRICE } = await import(U('shared/rules-base.js'))); } catch { /* an older game */ }
 
 const BASE = '/guide/city-life-auto/';
 const META = Object.fromEntries(DATA_PAGES.map((d) => [d.slug, d]));
@@ -62,17 +63,41 @@ async function loadArt() {
   try { aircraft = await import(U('client/art2/aircraft.js')); } catch { aircraft = null; }
 }
 const NICE = [0, 1, 4, 6, 5, 9, 7, 2, 8, 13, 12, 3];   // paints, so neighbours in a list differ
+// several sprites as one picture, each at the same ground point plus its own offset in sprite pixels (a tank's turret over
+// its hull, a helicopter's blades over its mast: the game draws them as separate sprites too)
+function stack(layers) {
+  const L = layers.filter((l) => l.g && l.g.w && l.g.h).map((l) => ({ ...l, im: lit(l.g), x: Math.round((l.dx || 0) - l.g.ax), y: Math.round((l.dy || 0) - l.g.ay) }));
+  if (!L.length) return null;
+  const x0 = Math.min(...L.map((l) => l.x)), y0 = Math.min(...L.map((l) => l.y)), w = Math.max(...L.map((l) => l.x + l.g.w)) - x0, h = Math.max(...L.map((l) => l.y + l.g.h)) - y0;
+  const out = new Uint8Array(w * h * 4);
+  for (const l of L) for (let y = 0; y < l.g.h; y++) for (let x = 0; x < l.g.w; x++) {
+    const i = (y * l.g.w + x) * 4, a = l.im[i + 3]; if (!a) continue;
+    const o = ((y + l.y - y0) * w + (x + l.x - x0)) * 4;
+    out[o] = l.im[i]; out[o + 1] = l.im[i + 1]; out[o + 2] = l.im[i + 2]; out[o + 3] = Math.max(out[o + 3], a);
+  }
+  return { im: out, w, h };
+}
+const HI = 3, NH = 32, ANG = HI * 2 * Math.PI / NH;   // the heading every vehicle is shown at
 function pictureOf(def, k) {
   if (NOPIC) return existsSync(join(PIC_DIR, def.id + '.png'));
-  let g = null;
+  let P = null;
   try {
-    if (def.kind === 'air' && aircraft?.TYPES?.[def.id]) g = aircraft.bodySprite(def.id, 3, 32, 2, 2);
-    else g = actors.vehicleSprite({ m: def.i, vr: 0, p: NICE[k % NICE.length] }, {}, 3, 32);
+    if (def.id === 'horse') P = stack([{ g: actors.animalSprite('horse:s1', 'idle', 1, 0) }]);   // (a horse is an animal with a saddle, not a model from the fleet)
+    else if (def.kind === 'air' && aircraft?.TYPES?.[def.id]) {
+      const T = aircraft.TYPES[def.id], ap = 2, layers = [{ g: aircraft.bodySprite(def.id, HI, NH, 2, ap) }];
+      // (a helicopter's blades, where the game draws them: over the mast, a little ahead of the body's middle and 50 px up)
+      if (!T.plane) layers.push({ g: aircraft.rotorSprite(def.rotor || 76, false, T.tip, 5, NH, ap), dx: Math.cos(ANG) * def.L * 0.06 / ap, dy: (Math.sin(ANG) * def.L * 0.06 - 50) / ap });
+      P = stack(layers);
+    } else {
+      const d = { m: def.i, vr: 0, p: NICE[k % NICE.length] }, layers = [{ g: actors.vehicleSprite(d, {}, HI, NH) }];
+      if (def.id === 'tank') layers.push({ g: actors.vehicleSprite({ ...d, tt: 1 }, {}, HI, NH), dy: -24 / 2 });   // (the turret: its own sprite, on the hull's deck)
+      P = stack(layers);
+    }
   } catch (e) { console.log('  no picture of', def.id, String(e.message || e).slice(0, 80)); }
-  if (!g || !g.w || !g.h) return false;
-  const S = 3, im = scale(lit(g), g.w, g.h, S);
-  writeFileSync(join(PIC_DIR, def.id + '.png'), png(g.w * S, g.h * S, im));
-  return [g.w * S, g.h * S];
+  if (!P) return false;
+  const S = 3;
+  writeFileSync(join(PIC_DIR, def.id + '.png'), png(P.w * S, P.h * S, scale(P.im, P.w, P.h, S)));
+  return [P.w * S, P.h * S];
 }
 
 async function vehicles() {
@@ -97,7 +122,7 @@ async function vehicles() {
       const pic = pictureOf(d, k++); n++;
       const img = pic ? `<img class="veh" src="/media/cla/wiki/vehicles/${d.id}.png" alt="${esc(d.name)} in City Life Auto"${Array.isArray(pic) ? ` width="${pic[0]}" height="${pic[1]}"` : ''} loading="lazy">` : '';
       const stats = [`Speed ${out10(d.max, topV)}/10`, `Acceleration ${out10(d.accel, topA)}/10`, `Toughness ${d.hp}`, `${d.seats} seat${d.seats === 1 ? '' : 's'}`].join(' · ');
-      return `<div class="card veh-card" id="${note(d.name, 'Vehicles', 'vehicles', 'v-' + d.id)}">${img}<strong>${esc(d.name)}</strong><span class="price">${d.price ? money(d.price) : 'Not for sale'}</span><span>${stats}</span>${d.blurb ? `<em>${esc(d.blurb[0].toUpperCase() + d.blurb.slice(1))}.</em>` : ''}</div>`;
+      return `<div class="card veh-card" id="${note(d.name, 'Vehicles', 'vehicles', 'v-' + d.id)}">${img}<strong>${esc(d.name)}</strong><span class="price">${d.price ? money(d.price) : d.id === 'skateboard' && SKATEBOARD_PRICE ? `${money(SKATEBOARD_PRICE)} at a skate, surf or sports shop` : ITEMS[d.id] && soldAt('item', d.id) !== '-' ? `Carried as an item: ${soldAt('item', d.id)}` : 'Not for sale'}</span><span>${stats}</span>${d.blurb ? `<em>${esc(d.blurb[0].toUpperCase() + d.blurb.slice(1))}.</em>` : ''}</div>`;
     }).join('\n');
     parts.push(`<h2 id="${id}">${esc(name)}</h2>\n<p class="note">${list.length} here. Speed and acceleration are out of 10 against the best in this group; toughness is how much damage it takes.</p>\n<div class="cards veh-cards">\n${cards}\n</div>`);
   }

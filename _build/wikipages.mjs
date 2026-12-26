@@ -51,6 +51,7 @@ export function guidePage({ slug, title, h1, desc, lede, body, toc = [], image }
   const main = `<div class="wiki">
 <aside class="wiki-nav">
 <div class="guide-search"><label class="sr-only" for="gq">Search the guide</label><input id="gq" type="search" placeholder="Search the guide" autocomplete="off"><div id="gr" class="guide-results" hidden></div></div>
+<p class="keys-pick" hidden><span>Controls shown for</span> <button type="button" data-dev="kb">Keyboard</button><button type="button" data-dev="pad" title="Xbox-style names">Gamepad</button><button type="button" data-dev="touch">Touch</button></p>
 <input type="checkbox" id="wn" class="sr-only"><label class="wiki-menu" for="wn">Guide menu</label>
 <nav class="wiki-tree" aria-label="The guide's pages">
 ${tree}

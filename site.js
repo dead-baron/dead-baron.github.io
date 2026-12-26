@@ -28,3 +28,19 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); }); }, { threshold: 0.35 });
   v.forEach(function (x) { io.observe(x); });
 })();
+
+// the guide's "Controls shown for" switch: every button named in the text is shown for the keyboard, a gamepad or a
+// touch screen. A phone or tablet starts on touch, a computer on the keyboard; the choice is remembered on this device.
+(function () {
+  var pick = document.querySelector('.keys-pick'), keys = document.querySelectorAll('kbd[data-kb]');
+  if (!pick) return;
+  var dev = null; try { dev = localStorage.getItem('db.keys'); } catch (e) { dev = null; }
+  if (dev !== 'kb' && dev !== 'pad' && dev !== 'touch') dev = window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'kb';
+  function show(d) {
+    dev = d;
+    keys.forEach(function (k) { k.textContent = k.getAttribute('data-' + d) || k.getAttribute('data-kb'); });
+    pick.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dev') === d)); });
+  }
+  pick.hidden = false; show(dev);
+  pick.addEventListener('click', function (e) { var b = e.target.closest('button[data-dev]'); if (!b) return; show(b.getAttribute('data-dev')); try { localStorage.setItem('db.keys', dev); } catch (x) { /* private mode */ } });
+})();

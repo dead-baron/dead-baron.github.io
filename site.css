@@ -200,6 +200,11 @@ a.card img { display: block; width: calc(100% + 32px); max-width: none; margin: 
 /* ---- the guide: a tree at the side, search on every page ---- */
 .wiki { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 44px; align-items: start; }
 .wiki-nav { margin-top: 20px; }
+.keys-pick { margin: 8px 0 10px; font-size: 14px; color: var(--ash); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.keys-pick[hidden] { display: none; }
+.keys-pick span { width: 100%; }
+.keys-pick button { font: 600 14px var(--tx); color: var(--text); background: var(--pitch); border: 2px solid var(--seam); padding: 6px 10px; cursor: pointer; border-radius: 0; }
+.keys-pick button[aria-pressed="true"] { color: var(--pitch); background: var(--gold); border-color: var(--gold); }
 .wiki-menu { display: block; font: 700 16px/1 var(--px); color: var(--bone); cursor: pointer; padding: 13px 14px 11px; background: var(--slate); border: 2px solid var(--pitch); box-shadow: inset 0 0 0 2px var(--rim); }
 .wiki-menu::after { content: "+"; float: right; }
 #wn:checked + .wiki-menu::after { content: "-"; }
