@@ -29,7 +29,7 @@ const GAMEBAR = [['/games/city-life-auto/', 'Overview'], ['/guide/city-life-auto
 export const PLAY = 'https://play.deadbaron.com/';
 const EMBLEM = 'The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign';
 export const FOOTER = `<footer class="foot"><div class="wrap">
-<div><img src="/brand/emblem.png" width="124" height="85" alt="${EMBLEM}" loading="lazy"><p>Dead Baron is an independent game studio. We make online worlds with a 16-bit heart.</p></div>
+<div><img src="/brand/emblem.png" width="124" height="85" alt="${EMBLEM}" loading="lazy"><p>Dead Baron. Independent games with a 16-bit heart and no patience for loading bars.</p></div>
 <div><h2>City Life Auto</h2><ul><li><a href="${PLAY}">Play free</a></li><li><a href="/games/city-life-auto/">About the game</a></li><li><a href="/guide/city-life-auto/">Guide</a></li><li><a href="/news/patch-notes/">Patch notes</a></li></ul></div>
 <div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/press/">Press kit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 <div><h2>Small print</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/feed.xml">News feed</a></li></ul></div>
