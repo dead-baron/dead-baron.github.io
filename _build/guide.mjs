@@ -89,7 +89,7 @@ write(BASE + 'getting-started/', guidePage({ slug: 'getting-started', title: 'Ge
 const card = (slug, name, blurb, more) => `<li><a class="card" href="${BASE}${slug}/"><strong>${esc(name)}</strong><span>${esc(blurb)}</span>${more ? `<em>${more}</em>` : ''}</a></li>`;
 write(BASE, guidePage({ slug: '', title: 'City Life Auto guide and wiki: how to play, earn and stay out of trouble', h1: 'City Life Auto guide',
   desc: 'The complete City Life Auto guide and wiki: getting started, controls, jobs and money, crime and the police, places, activities, vehicles, weapons, fish and items.',
-  lede: 'Everything the game knows about itself, in one place: how to play, and the full tables of vehicles, weapons, fish and items. It is written from the game\'s own data each time the game updates, so the numbers here are the ones the game uses.',
+  lede: 'Everything the game knows about itself. How to play, and every vehicle, weapon, fish and item with its numbers, taken straight from the game\'s own data each time it updates.',
   body: `<h2>Start here</h2>
 <ul class="cards">
 ${card('getting-started', 'Getting started', 'Your first ten minutes: the train, the one question, your first car.')}

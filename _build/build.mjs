@@ -210,8 +210,8 @@ const hand = pages(posts);
 writeFileSync(join(ROOT, '404.html'), page({ title: 'Nothing at this address - Dead Baron', desc: 'There is no page at this address on deadbaron.com.', path: '/404.html', robots: 'noindex',
   main: `<div class="studio">
 <img class="mascot" src="/brand/emblem.png" width="372" height="255" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign">
-<div><h1>Nothing at this address</h1>
-<p class="lede">The page may have moved when the site was rebuilt. These are the places most people are looking for.</p>
+<div><h1>Wrong turn</h1>
+<p class="lede">There is nothing at this address. The page may have moved when the site was rebuilt. These are the places most people are looking for.</p>
 <p class="actions"><a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a><a class="btn quiet" href="/guide/city-life-auto/">The guide</a><a class="btn quiet" href="/news/">News</a><a class="btn quiet" href="/">Home</a></p></div>
 </div>` }));
 posts.forEach((p, i) => postPage(p, posts[i - 1], posts[i + 1]));

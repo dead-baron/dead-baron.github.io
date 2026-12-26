@@ -51,8 +51,33 @@ function wikiPage(slug, h1, lede, main, count, note = "These tables are written 
   console.log(`${slug}: ${count}`);
 }
 
-// ---------------------------------------------------------------- vehicles
+// ---------------------------------------------------------------- pictures of things: the game's own inventory art
+// (client/itemart.js draws every item and weapon, client/fishart.js every fish, as plain pixels: no canvas needed)
 const NOPIC = process.argv.includes('--no-pictures');
+let itemart = null, fishart = null;
+try { itemart = await import(U('client/itemart.js')); } catch { itemart = null; }
+try { fishart = await import(U('client/fishart.js')); } catch { fishart = null; }
+const ICON_DIR = join(ROOT, 'media/cla/wiki/icons');
+function icon(kind, id, arg) {
+  const file = `${kind}-${id}.png`, K = 3;
+  if (!NOPIC) {
+    let s = null;
+    try { s = kind === 'w' ? itemart?.weaponSprite(id) : kind === 'f' ? fishart?.fishSprite(arg) : itemart?.itemSprite(id); } catch { s = null; }
+    if (s && s.w && s.h && (s.px || s.col)) {
+      const src = s.px || s.col, rgba = new Uint8Array(s.w * s.h * 4);
+      for (let i = 0; i < s.w * s.h; i++) { const v = src[i] >>> 0; rgba[i * 4] = v & 255; rgba[i * 4 + 1] = (v >>> 8) & 255; rgba[i * 4 + 2] = (v >>> 16) & 255; rgba[i * 4 + 3] = v >>> 24; }
+      mkdirSync(ICON_DIR, { recursive: true });
+      writeFileSync(join(ICON_DIR, file), png(s.w * K, s.h * K, scale(rgba, s.w, s.h, K)));
+      SIZES.set(file, [s.w * K, s.h * K]);
+    }
+  }
+  if (!existsSync(join(ICON_DIR, file))) return '';
+  const z = SIZES.get(file);
+  return `<img class="ico" src="/media/cla/wiki/icons/${file}" alt=""${z ? ` width="${z[0]}" height="${z[1]}"` : ''} loading="lazy">`;
+}
+const SIZES = new Map();
+
+// ---------------------------------------------------------------- vehicles
 const PIC_DIR = join(ROOT, 'media/cla/wiki/vehicles');
 let actors = null, aircraft = null;
 async function loadArt() {
@@ -146,7 +171,7 @@ function weapons() {
   for (const [name, pick] of groups) {
     const list = all.filter(pick); if (!list.length) continue; n += list.length;
     const rows = list.map((w) => [
-      `<strong>${esc(w.name)}</strong>${w.illegal ? '<br><span class="tagx">Illegal to carry</span>' : ''}${w.nonLethal ? '<br><span class="tagx">Non-lethal</span>' : ''}`,
+      `${icon('w', w.id)}<strong>${esc(w.name)}</strong>${w.illegal ? '<br><span class="tagx">Illegal to carry</span>' : ''}${w.nonLethal ? '<br><span class="tagx">Non-lethal</span>' : ''}`,
       w.dmg ? `${w.dmg}${w.pellets ? ` x ${w.pellets}` : ''}` : '-',
       w.range ? `${metres(w.range)} m` : '-',
       w.cd ? (1 / w.cd).toFixed(1) : '-',
@@ -171,12 +196,12 @@ function fishPage() {
   for (let r = 1; r < RARITY.length; r++) {
     const of = list.filter((f) => f.rare === r); if (!of.length) continue;
     parts.push(`<h2 id="${RARITY[r].toLowerCase()}">${RARITY[r]} fish</h2>\n` + table(['Fish', 'Where', 'When', 'Bait', 'Weight', 'Sells for'], of.map((f) => [
-      `<strong>${esc(f.name)}</strong>`, esc(f.waters.map(water).join(', ')), WHEN[f.when] || esc(f.when), esc(baitFor(f).join(', ') || '-'),
+      `${icon('f', f.id, f)}<strong>${esc(f.name)}</strong>`, esc(f.waters.map(water).join(', ')), WHEN[f.when] || esc(f.when), esc(baitFor(f).join(', ') || '-'),
       `${f.lb[0]}-${f.lb[1]} lb`, `${money(fishValue(f, f.lb[0]))}-${money(fishValue(f, f.lb[1]))}`,
     ]), of.map((f) => note(f.name, 'Fish', 'fish', 'f-' + f.id))));
   }
-  const rods = table(['Rod', 'Made for fish up to', 'Best in', 'Sold at'], Object.entries(RODS).map(([id, r]) => [`<strong>${esc(r.name)}</strong>`, `${r.lb} lb`, esc((r.best || []).map(water).join(', ') || 'anywhere'), soldAt('weapon', id) !== '-' ? soldAt('weapon', id) : soldAt('item', id)]));
-  const baits = table(['Bait', 'Sold at'], Object.keys(BAITS).map((id) => [`<strong>${esc(ITEMS[id]?.name || id)}</strong>`, soldAt('item', id)]));
+  const rods = table(['Rod', 'Made for fish up to', 'Best in', 'Sold at'], Object.entries(RODS).map(([id, r]) => [`${icon('i', id) || icon('w', id)}<strong>${esc(r.name)}</strong>`, `${r.lb} lb`, esc((r.best || []).map(water).join(', ') || 'anywhere'), soldAt('weapon', id) !== '-' ? soldAt('weapon', id) : soldAt('item', id)]));
+  const baits = table(['Bait', 'Sold at'], Object.keys(BAITS).map((id) => [`${icon('i', id)}<strong>${esc(ITEMS[id]?.name || id)}</strong>`, soldAt('item', id)]));
   wikiPage('fish', 'Fish, bait and rods', `There are ${FISH.length} kinds of fish in City Life Auto's ponds, rivers, reefs and open sea. This is where each one lives, when it bites, what it takes and what it is worth.`,
     `<nav class="toc"><strong>On this page:</strong> ${RARITY.slice(1).map((r) => `<a href="#${r.toLowerCase()}">${r}</a>`).join(' · ')} · <a href="#rods">Rods</a> · <a href="#bait">Bait</a></nav>
 <p>A fish sells by its weight: the heavier the catch, the nearer the top of its range. Each kind takes certain baits, and each fish hooked uses one. A rod is made for fish up to a weight - hook one half as heavy again and the line snaps. How to cast, hook and land a fish is under fishing on the <a href="${BASE}activities/">activities</a> page.</p>
@@ -195,7 +220,7 @@ function itemsPage() {
     const of = Object.entries(ITEMS).filter(([id, it]) => it.name && itemCat(id) === c.id).sort((a, b) => a[1].name.localeCompare(b[1].name));
     if (!of.length) continue; n += of.length;
     toc.push(`<a href="#${c.id}">${esc(c.name)}</a>`);
-    parts.push(`<h2 id="${c.id}">${esc(c.name)}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)]), of.map(([id, it]) => note(it.name, c.name, 'item-list', 'i-' + id))));
+    parts.push(`<h2 id="${c.id}">${esc(c.name)}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`${icon('i', id)}<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)]), of.map(([id, it]) => note(it.name, c.name, 'item-list', 'i-' + id))));
   }
   const shops = Object.values(SHOPS).filter((s) => (s.buy || []).length).map((s) => [`<strong>${esc(s.title)}</strong>`, esc([...new Set(s.buy.map((b) => (b.kind === 'vehicle' ? VEHICLES[b.id]?.name : b.kind === 'weapon' ? WEAPONS[b.id]?.name : b.kind === 'ammo' ? `${WEAPONS[b.id]?.name || b.id} ammunition` : ITEMS[b.id]?.name)).filter(Boolean))].slice(0, 8).join(', ')) + (s.buy.length > 8 ? ` and more` : '')]);
   wikiPage('item-list', 'Items and shops', `The ${n} things a character can carry in City Life Auto, by kind: what each does, what it sells for and which shops stock it.`,
