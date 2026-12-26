@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-6025128804101689">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day one: a city in nine steps - City Life Auto dev blog</title>
 <meta name="description" content="City Life Auto's first build was planned as nine steps, from an empty server to a city with jobs, police and weather. This is what each step added, with screenshots taken that day.">
@@ -13,7 +14,13 @@
 <meta property="og:url" content="https://deadbaron.com/news/day-one-a-city-in-nine-steps/">
 <meta property="og:image" content="https://deadbaron.com/media/cla/history/2026-10-03-first-street.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/brand/icon-192.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="alternate" type="application/atom+xml" title="Dead Baron news" href="/feed.xml">
+<link rel="preload" href="/fonts/CLAPixel-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/SourceSans3-Text.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Day one: a city in nine steps","description":"City Life Auto's first build was planned as nine steps, from an empty server to a city with jobs, police and weather. This is what each step added, with screenshots taken that day.","datePublished":"2026-10-03","dateModified":"2026-12-26","mainEntityOfPage":"https://deadbaron.com/news/day-one-a-city-in-nine-steps/","image":"https://deadbaron.com/media/cla/history/2026-10-03-first-street.jpg","author":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/about/"},"publisher":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/"}}</script>
 <script>
@@ -25,53 +32,64 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM3S9WFT1C"></script>
 </head>
-<body>
-<header><a class="brand" href="/">DEAD BARON</a><nav><a href="/">HOME</a><a href="/games/city-life-auto/">CITY LIFE AUTO</a><a href="/guide/">GUIDES</a><a href="/news/" aria-current="page">NEWS</a><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a></nav></header>
-<main>
-<p class="crumbs"><a href="/news/">News</a> › <a href="/news/dev-blog/">Dev blog</a></p>
-<h1>DAY ONE: A CITY IN NINE STEPS</h1>
-<p class="post-meta"><time datetime="2026-10-03">October 3, 2026</time> · City Life Auto · <a href="/news/dev-blog/">Dev blog</a></p>
+<body class="cla">
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Dead Baron, home"><img src="/brand/mark.png" width="54" height="43" alt=""><img class="word" src="/brand/wordmark.png" width="207" height="30" alt="Dead Baron"></a>
+<nav aria-label="Site"><a href="/games/city-life-auto/">City Life Auto</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/" aria-current="page">News</a><a href="/about/">Studio</a></nav>
+<a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a>
+</div></header>
+<div class="gamebar"><div class="wrap"><a class="name" href="/games/city-life-auto/">City Life Auto</a><a href="/games/city-life-auto/">Overview</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/patch-notes/">Patch notes</a><a href="/news/dev-blog/" aria-current="page">Dev blog</a></div></div>
+<main><div class="wrap read">
+<p class="crumbs"><a href="/news/">News</a> / <a href="/news/dev-blog/">Dev blog</a></p>
+<h1>Day one: a city in nine steps</h1>
+<p class="post-meta"><span class="kind devlog">Dev blog</span> &nbsp; <time datetime="2026-10-03">October 3, 2026</time> &nbsp; City Life Auto</p>
 <p class="lede">City Life Auto's first build was planned as nine steps, from an empty server to a city with jobs, police and weather. This is what each step added, with screenshots taken that day.</p>
 <p>The first playable build of City Life Auto is dated October 3, 2026. It was planned as nine steps, each one playable, each with a short list of things to try before the next began. Most of the rules the game still runs on were set that day.</p>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-first-street.jpg" alt="A delivery truck on a street of flat grey tiles, from the first build" width="1280" height="720" loading="lazy"><figcaption>The first build: flat tiles, plain roofs, and a job already running.</figcaption></figure>
-<h2>START WITH THE SERVER</h2>
+<h2>Start with the server</h2>
 <p>The first step had nothing to look at. It was a game server that ticks twenty times a second, signs guests in, saves their characters, and builds the city from a seed so that every player's browser builds the same one.</p>
 <p>The decision behind it has not changed since. The server decides everything that happens in the city. Your browser draws the world and sends your controls. That is what keeps a shared city fair.</p>
-<h2>THEN MAKE IT PLAYABLE</h2>
+<h2>Then make it playable</h2>
 <p>The second step was something to see and steer: the city drawn on a canvas, your own movement shown at once and corrected by the server, and everyone else smoothed between updates.</p>
 <p>Keyboard and mouse, a gamepad and touch sticks all worked from this step on. Touch was not added at the end.</p>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-phone.jpg" alt="The first build on a phone, with touch sticks and buttons" width="1280" height="591" loading="lazy"><figcaption>The first build on a phone held sideways.</figcaption></figure>
-<h2>GOING DOWN HAS TO COST SOMETHING</h2>
+<h2>Going down has to cost something</h2>
 <p>The third step added health, bleeding, going down and waking up at the hospital. Two rules from it are still the heart of the game:</p>
 <ul>
 <li>What you carry is dropped where you fall, in a bag anyone can take. What you put in the bank is safe.</li>
 <li>Closing the game does not save you. Your body stays in the city for thirty seconds.</li>
 </ul>
 <p>There is a whole post on <a href="/news/what-you-carry-can-be-lost/">why the game is built on that rule</a>.</p>
-<h2>VEHICLES, THEN WEAPONS</h2>
+<h2>Vehicles, then weapons</h2>
 <p>The fourth step brought fifteen vehicles, including a motorcycle and two boats, with passengers, wrecks and fire. It also brought crates you can carry, throw and load onto a truck bed, where a hard crash sends them flying.</p>
 <p>The fifth was combat: thirteen weapons from fists to a bazooka, with walls that stop bullets and muzzle flashes that light the night.</p>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-courier-job.jpg" alt="A courier job: a crate to load at a warehouse" width="1280" height="720" loading="lazy"><figcaption>A courier contract. Cargo rides in the open, where it can be lost or taken.</figcaption></figure>
-<h2>A LAW THAT NEEDS WITNESSES</h2>
+<h2>A law that needs witnesses</h2>
 <p>The sixth step was the law. A crime only counted if someone saw it: a passer-by, or a traffic camera, and both see less at night. Wanted stars rise with what was seen, and the police come harder with each one.</p>
 <p>A player could also join the police from day one, by earning the city's trust first, and lose the badge by abusing it.</p>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-busted.jpg" alt="A player fined at the police station" width="1280" height="720" loading="lazy"><figcaption>Busted, outside police headquarters.</figcaption></figure>
-<h2>PEOPLE, WEATHER AND MONEY</h2>
+<h2>People, weather and money</h2>
 <p>The seventh step filled the pavements. Executives, construction crews, athletes and drunks walked the streets, and dived out of the way of a speeding car with very different odds. Pull a driver out of a car and some ran, while others fought back.</p>
 <p>The eighth gave the city a clock: a twenty-minute day with five minutes of night, street lamps and headlights, and now and then rain that made the asphalt slick.</p>
 <p>The ninth was money: shops, a bank, courier and harvest contracts, fishing off the pier and a car dealership.</p>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-night-rain.jpg" alt="Driving at night in the rain" width="1280" height="720" loading="lazy"><figcaption>Night and rain. Wet asphalt had less grip from the first day.</figcaption></figure>
-<h2>THE WHOLE WORLD, THAT DAY</h2>
+<h2>The whole world, that day</h2>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-city-map.jpg" alt="The first city map: two islands" width="1280" height="1233" loading="lazy"><figcaption>The whole world on October 3: two islands. It was replaced by a far bigger one twelve days later.</figcaption></figure>
 <p>Before anyone played it, the server was run with a hundred simulated players at once, to see that it kept up.</p>
 <p>Later the same day the build had its first art pass, and the grey roofs were gone.</p>
 <figure><img class="shot" src="/media/cla/history/2026-10-03-hospital-day.jpg" alt="A hospital front after the first art pass" width="1280" height="720" loading="lazy"><figcaption>The same day, after the first art pass.</figcaption></figure>
-<h2>WHAT CAME NEXT</h2>
+<h2>What came next</h2>
 <p>Three days later the game was drawn a completely different way. That is the next post: <a href="/news/sixteen-bit-pixels-under-modern-light/">sixteen-bit pixels under modern light</a>. Everything else from that week is in the <a href="/news/patch-notes-october-3-9/">first week's patch notes</a>.</p>
-<p><a class="btn btn-cla" href="https://play.deadbaron.com/">PLAY CITY LIFE AUTO FREE</a></p>
-<p class="pager"><a href="/news/neon-asteroids-two-phones-no-server/">← Neon Asteroids: two phones, no server</a><a href="/news/the-first-full-build/">City Life Auto: the first full build →</a></p>
-<p><a href="/news/dev-blog/">← All dev blog</a></p>
-</main>
-<footer><span>© 2026 Dead Baron</span><span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></span></footer>
+<p class="actions"><a class="btn" href="https://play.deadbaron.com/">Play City Life Auto free</a></p>
+<nav class="pager" aria-label="More posts"><a href="/news/neon-asteroids-two-phones-no-server/"><span>Before this</span>Neon Asteroids: two phones, no server</a><a href="/news/the-first-full-build/"><span>After this</span>City Life Auto: the first full build</a></nav>
+<p><a href="/news/dev-blog/">All dev blog</a></p>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div><img src="/brand/emblem.png" width="124" height="85" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign" loading="lazy"><p>Dead Baron is a one-person game studio making the games its founder always wanted to play.</p></div>
+<div><h2>City Life Auto</h2><ul><li><a href="https://play.deadbaron.com/">Play free</a></li><li><a href="/games/city-life-auto/">About the game</a></li><li><a href="/guide/city-life-auto/">Guide</a></li><li><a href="/news/patch-notes/">Patch notes</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h2>Small print</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/feed.xml">News feed</a></li></ul></div>
+<p class="legal">© 2026 Dead Baron</p>
+</div></footer>
 </body>
 </html>

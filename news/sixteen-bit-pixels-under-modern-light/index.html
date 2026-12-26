@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-6025128804101689">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sixteen-bit pixels under modern light - City Life Auto dev blog</title>
 <meta name="description" content="Three days after the first build, the game stopped being flat tiles and became pixel art that takes light, shadow and weather. This is how a car in City Life Auto is drawn, and why.">
@@ -13,7 +14,13 @@
 <meta property="og:url" content="https://deadbaron.com/news/sixteen-bit-pixels-under-modern-light/">
 <meta property="og:image" content="https://deadbaron.com/media/cla/world/neon-strip-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/brand/icon-192.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="alternate" type="application/atom+xml" title="Dead Baron news" href="/feed.xml">
+<link rel="preload" href="/fonts/CLAPixel-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/SourceSans3-Text.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sixteen-bit pixels under modern light","description":"Three days after the first build, the game stopped being flat tiles and became pixel art that takes light, shadow and weather. This is how a car in City Life Auto is drawn, and why.","datePublished":"2026-10-06","dateModified":"2026-12-26","mainEntityOfPage":"https://deadbaron.com/news/sixteen-bit-pixels-under-modern-light/","image":"https://deadbaron.com/media/cla/world/neon-strip-night.jpg","author":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/about/"},"publisher":{"@type":"Organization","name":"Dead Baron","url":"https://deadbaron.com/"}}</script>
 <script>
@@ -25,43 +32,54 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM3S9WFT1C"></script>
 </head>
-<body>
-<header><a class="brand" href="/">DEAD BARON</a><nav><a href="/">HOME</a><a href="/games/city-life-auto/">CITY LIFE AUTO</a><a href="/guide/">GUIDES</a><a href="/news/" aria-current="page">NEWS</a><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a></nav></header>
-<main>
-<p class="crumbs"><a href="/news/">News</a> › <a href="/news/dev-blog/">Dev blog</a></p>
-<h1>SIXTEEN-BIT PIXELS UNDER MODERN LIGHT</h1>
-<p class="post-meta"><time datetime="2026-10-06">October 6, 2026</time> · City Life Auto · <a href="/news/dev-blog/">Dev blog</a></p>
+<body class="cla">
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Dead Baron, home"><img src="/brand/mark.png" width="54" height="43" alt=""><img class="word" src="/brand/wordmark.png" width="207" height="30" alt="Dead Baron"></a>
+<nav aria-label="Site"><a href="/games/city-life-auto/">City Life Auto</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/" aria-current="page">News</a><a href="/about/">Studio</a></nav>
+<a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a>
+</div></header>
+<div class="gamebar"><div class="wrap"><a class="name" href="/games/city-life-auto/">City Life Auto</a><a href="/games/city-life-auto/">Overview</a><a href="/guide/city-life-auto/">Guide</a><a href="/news/patch-notes/">Patch notes</a><a href="/news/dev-blog/" aria-current="page">Dev blog</a></div></div>
+<main><div class="wrap read">
+<p class="crumbs"><a href="/news/">News</a> / <a href="/news/dev-blog/">Dev blog</a></p>
+<h1>Sixteen-bit pixels under modern light</h1>
+<p class="post-meta"><span class="kind devlog">Dev blog</span> &nbsp; <time datetime="2026-10-06">October 6, 2026</time> &nbsp; City Life Auto</p>
 <p class="lede">Three days after the first build, the game stopped being flat tiles and became pixel art that takes light, shadow and weather. This is how a car in City Life Auto is drawn, and why.</p>
 <p>The first build was drawn the way old top-down games were: flat tiles, painted-on shadows, roofs seen from straight above. On October 6 the whole game switched to a different way of drawing, and it is still drawn that way now.</p>
 <div class="then-now">
 <figure><img class="shot" src="/media/cla/history/2026-10-03-neon-strip.jpg" alt="The Neon Strip in the first build: flat tiles seen from above" width="1280" height="720" loading="lazy"><figcaption>The Neon Strip on October 3.</figcaption></figure>
 <figure><img class="shot" src="/media/cla/world/neon-strip-night.jpg" alt="The Neon Strip at night in December: lit signs, lamps and their pools of light" width="1296" height="726" loading="lazy"><figcaption>The Neon Strip in December, after dark.</figcaption></figure>
 </div>
-<h2>A MODEL, NOT A DRAWING</h2>
+<h2>A model, not a drawing</h2>
 <p>Every vehicle in the game is a small model built out of blocks. Nobody paints a car facing north-east. The game looks at the model from the camera's angle and turns what it sees into pixel art, at 32 headings round the compass.</p>
 <figure><img class="shot" src="/media/cla/devlog/turnaround.png" alt="One sports car at eight headings" width="1536" height="186" loading="lazy"><figcaption>One sports car at eight of its 32 headings, drawn by the game's own code from its model.</figcaption></figure>
 <p>For each pixel the game keeps more than a colour. It also keeps which way that bit of the surface faces, how high it sits, and whether it glows. That is the part that matters.</p>
-<h2>LIGHT COMES LATER</h2>
+<h2>Light comes later</h2>
 <p>Because each pixel knows which way it faces, the same picture can be lit after it is drawn. Noon, sunset and midnight are one sprite under three lights. At night nothing is repainted: the light goes down and the lamps come on, because a lamp is a material that glows.</p>
 <figure><img class="shot" src="/media/cla/devlog/one-model-three-hours.png" alt="The same car at noon, at dusk and at night with its lamps on" width="1152" height="280" loading="lazy"><figcaption>The same picture lit three ways. It is lit simply for this page; in the game the street lamps, shadows and weather are added too.</figcaption></figure>
 <p>The ground and the buildings are prepared the same way, in square pieces of the map, and lit live. The same week, the painted shadows were taken out of the art and replaced with live ones everywhere.</p>
-<h2>WHY THE PIXELS ARE BIG</h2>
+<h2>Why the pixels are big</h2>
 <p>The art is drawn at half size and shown at double. One pixel of art covers two pixels of the world each way.</p>
 <p>That does two things. It gives the game its chunky sixteen-bit look. And it means a quarter of the pixels to work out, which matters a great deal on a phone.</p>
-<h2>WHAT IT BOUGHT</h2>
+<h2>What it bought</h2>
 <ul>
 <li><strong>Night and weather for free.</strong> Dusk, lightning, a lamp post's pool of light and a police car's siren all fall on the same art.</li>
 <li><strong>One model, many cars.</strong> A paint colour is a material, so one model comes in every colour. A car that brakes is the same model with other lamps lit.</li>
 <li><strong>Damage you can see.</strong> Dents and burnt shells are changes to the model, so they show from every side.</li>
 </ul>
-<h2>WHAT IT COST</h2>
+<h2>What it cost</h2>
 <p>Turning models into pictures is heavy work, and at first every phone did that work for itself. The days after the switch went on getting phones and the Xbox browser to keep up.</p>
 <p>The answer came on October 8. The server draws the world's art once and phones download it. By early December the test phone held 60 frames a second in the city.</p>
 <p>All 98 vehicles, drawn exactly this way, are on the <a href="/guide/city-life-auto/vehicles/">vehicles page</a> of the guide.</p>
-<p><a class="btn btn-cla" href="https://play.deadbaron.com/">PLAY CITY LIFE AUTO FREE</a></p>
-<p class="pager"><a href="/news/the-first-full-build/">← City Life Auto: the first full build</a><a href="/news/the-redwoods/">Into the redwoods: Highland Woods and Redwood Creek →</a></p>
-<p><a href="/news/dev-blog/">← All dev blog</a></p>
-</main>
-<footer><span>© 2026 Dead Baron</span><span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></span></footer>
+<p class="actions"><a class="btn" href="https://play.deadbaron.com/">Play City Life Auto free</a></p>
+<nav class="pager" aria-label="More posts"><a href="/news/the-first-full-build/"><span>Before this</span>City Life Auto: the first full build</a><a href="/news/the-redwoods/"><span>After this</span>Into the redwoods: Highland Woods and Redwood Creek</a></nav>
+<p><a href="/news/dev-blog/">All dev blog</a></p>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div><img src="/brand/emblem.png" width="124" height="85" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign" loading="lazy"><p>Dead Baron is a one-person game studio making the games its founder always wanted to play.</p></div>
+<div><h2>City Life Auto</h2><ul><li><a href="https://play.deadbaron.com/">Play free</a></li><li><a href="/games/city-life-auto/">About the game</a></li><li><a href="/guide/city-life-auto/">Guide</a></li><li><a href="/news/patch-notes/">Patch notes</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h2>Small print</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/feed.xml">News feed</a></li></ul></div>
+<p class="legal">© 2026 Dead Baron</p>
+</div></footer>
 </body>
 </html>
