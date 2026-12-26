@@ -31,13 +31,15 @@ const SECTIONS = {
 
 // a picture at the head of each section: [file under /media/cla/, what it shows]
 const PICS = {
-  around: ['midtown.jpg', 'Midtown streets and traffic in City Life Auto'],
-  activities: ['neon-strip.jpg', 'The neon strip at night in City Life Auto'],
-  places: ['northshore-station.jpg', 'Northshore Station and its platforms by the beach'],
+  around: ['world/market-square.jpg', 'Market Square in Midtown, in City Life Auto', 1296, 726],
+  activities: ['world/sunset-beach-pier.jpg', 'Sunset Beach and its pier, in City Life Auto', 1296, 732],
+  places: ['world/neon-strip-night.jpg', 'The Neon Strip after dark, in City Life Auto', 1296, 726],
+  earn: ['midtown.jpg', 'Midtown streets in City Life Auto', 912, 518],
+  property: ['world/north-point-harbor.jpg', 'North Point, a harbor village in City Life Auto', 1296, 726],
 };
 const HEAD = (title, desc, path) => { const p = page({ title, desc, path, image: '/media/og-image.jpg', type: 'article', current: '/guide/', main: '\u0001' }); return p.slice(0, p.indexOf('\u0001')); };
 const FOOT = (() => { const p = page({ title: '', desc: '', path: '/', main: '\u0001' }); return p.slice(p.indexOf('\u0001') + 1); })();
-const picOf = (id) => { const p = PICS[id]; if (!p || !existsSync(join(ROOT, 'media/cla', p[0]))) return ''; return `<p><img class="shot" src="/media/cla/${p[0]}" alt="${esc(p[1])}" width="912" height="518" loading="lazy"></p>\n`; };
+const picOf = (id) => { const p = PICS[id]; if (!p || !existsSync(join(ROOT, 'media/cla', p[0]))) return ''; return `<p><img class="shot" src="/media/cla/${p[0]}" alt="${esc(p[1])}" width="${p[2]}" height="${p[3]}" loading="lazy"></p>\n`; };
 
 // (the Guide's few lines for the people running the game - the debug menu, the server's saved views - stay in the game)
 const S = guideSections().map((s) => ({ ...s, entries: s.entries.filter((e) => !/debug menu|for the owner and admins/i.test(String(e.b))) }));

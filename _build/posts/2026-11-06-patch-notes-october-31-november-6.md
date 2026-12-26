@@ -28,7 +28,7 @@ This week laid the groundwork for opening the game to strangers. The biggest pla
 
 ## The world
 
-- A nature showcase, built by hand: Coral Cay's east side and Macaw Cove, Redwood Creek Falls with its Hidden Pool and the Giants Loop, Red Rock Canyon and its waterholes, and the mine cave.
+- A nature showcase, each place designed on its own: Coral Cay's east side and Macaw Cove, Redwood Creek Falls with its Hidden Pool and the Giants Loop, Red Rock Canyon and its waterholes, and the mine cave.
 - The caves are finished inside, each with a way out that looks like one.
 - More bathhouses, and showers round the world.
 - Shop signs you can read, in lettering that suits the trade.

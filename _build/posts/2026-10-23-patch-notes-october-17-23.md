@@ -1,12 +1,12 @@
-title: Patch notes, October 17-23: a city built by hand
+title: Patch notes, October 17-23: a city designed street by street
 kind: patch
 game: City Life Auto
-summary: Every district of the new world was laid out by hand this week, and the wilds got the same care. Also new: skateboarding, casinos, arcades, bank heists, crews, skills, horses and surfing.
+summary: Every district of the new world was designed street by street this week, and the wilds got the same care. Also new: skateboarding, casinos, arcades, bank heists, crews, skills, horses and surfing.
 updated: 2026-12-26
 
-Last week the world got bigger. This week it got specific. District by district, the streets were laid out by hand instead of by a generator, and each one was given the things that make it that place.
+Last week the world got bigger. This week it got specific. District by district, the streets were designed one at a time instead of coming out of a generator, and each district was given the things that make it that place.
 
-## The city, by hand
+## The city, district by district
 
 - **Midtown** was planned twice. It ended with long blocks, a boulevard, the Commons, one-way streets, parking lanes with cars parked in them, and an elevated railway over Trestle Street with stairs up to the platform.
 - Midtown's shops are named and can be walked into: the main streets' counters, a laundromat, a bookshop, a record shop.
@@ -20,7 +20,7 @@ Last week the world got bigger. This week it got specific. District by district,
 - Water was redone: you can see through it, every river runs its own way to the sea, lakes are calm, and there are rapids, estuaries and mist at the falls.
 - Life in the water: fish you can see, ducks on the town ponds, sharks, and wrecks on the sea bed.
 - Animals hunt each other, some of them fish, and goats stand on the ledges.
-- Places laid out by hand: Highland Woods with its falls, trails and Silver Thread Lake; Granite Peaks' alpine meadows and summits; Kestrel Lake; Mirage Lake in the desert; the Egret Marsh Boardwalk; and the Redwood Caverns, an underground river from the falls to the sea.
+- Places designed one at a time: Highland Woods with its falls, trails and Silver Thread Lake; Granite Peaks' alpine meadows and summits; Kestrel Lake; Mirage Lake in the desert; the Egret Marsh Boardwalk; and the Redwood Caverns, an underground river from the falls to the sea.
 - Giant's Gate: a redwood you can drive through.
 - Dirt-bike country: the Red Rock MX Park, the Red Rock Trail and the Highland Enduro.
 - River kayaks, with the Redwood River Run race and kayaks to hire at the Egret Marsh.

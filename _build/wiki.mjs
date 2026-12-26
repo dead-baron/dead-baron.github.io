@@ -38,14 +38,14 @@ const soldAt = (kind, id, each = true) => {
   return l.slice(0, 3).map(([n, p, q]) => `${esc(n)}${p !== undefined ? ` (${money(p)}${q > 1 && each ? ` for ${q}` : ''})` : ''}`).join(', ') + (l.length > 3 ? ` and ${l.length - 3} more` : '');
 };
 
-function wikiPage(slug, h1, lede, main, count) {
+function wikiPage(slug, h1, lede, main, count, note = "These tables are written from the game's own data each time the game updates, so the numbers here are the ones the game uses.") {
   const d = META[slug], k = DATA_PAGES.indexOf(d), prev = DATA_PAGES[k - 1], next = DATA_PAGES[k + 1];
   write(BASE + slug + '/', page({
     title: `${h1} - City Life Auto guide`, desc: d.blurb.slice(0, 155), path: BASE + slug + '/', image: '/media/og-image.jpg', type: 'article', current: '/guide/',
     main: `<p class="crumbs"><a href="/guide/">Guides</a> › <a href="${BASE}">City Life Auto</a> › ${esc(d.title)}</p>
 <h1>${esc(h1.toUpperCase())}</h1>
 <p class="lede">${lede}</p>
-<p class="note">These tables are written from the game's own data each time the game updates, so the numbers here are the ones the game uses.</p>
+<p class="note">${note}</p>
 ${main}
 <p class="pager">${prev ? `<a href="${BASE}${prev.slug}/">← ${esc(prev.title)}</a>` : `<a href="${BASE}">← The guide</a>`}${next ? `<a href="${BASE}${next.slug}/">${esc(next.title)} →</a>` : `<a href="${BASE}">The guide →</a>`}</p>
 <p><a class="btn btn-cla" href="https://play.deadbaron.com/">PLAY CITY LIFE AUTO FREE</a></p>`,
@@ -184,6 +184,30 @@ ${parts.join('\n')}
 ${table(['Shop', 'Stocks'], shops)}`, `${n} items, ${shops.length} shops`);
 }
 
+// ---------------------------------------------------------------- the world in pictures
+// (the pictures: the game's tools/area-shot.mjs over the live world - how to remake them is in _build/README.md)
+function worldPage() {
+  const PICS = [
+    ['neon-strip-night', 'The Neon Strip after dark', 'The Neon Strip after dark.'],
+    ['market-square', 'Market Square in Midtown', 'Market Square, in Midtown.'],
+    ['old-town-market', 'Old Town Market on its cobbled square', "Old Town Market, on Old Town's cobbled square."],
+    ['waves-stadium', 'Waves Stadium from above', 'Waves Stadium, in the Stadium District.'],
+    ['north-point-harbor', 'North Point and its harbor', 'North Point, the harbor village on the north coast.'],
+    ['sunset-beach-pier', 'Sunset Beach and its pier', 'Sunset Beach and its pier.'],
+    ['redwood-falls', 'Redwood Creek Falls among the redwoods', 'Redwood Creek Falls, in Highland Woods.'],
+    ['giants-gate', "Giant's Gate, a redwood the road runs through", "Giant's Gate, the redwood you can drive through."],
+    ['summit-tarn', 'Summit Tarn in its ring of rock', 'Summit Tarn, high in the Granite Peaks.'],
+    ['egret-marsh-boardwalk', 'A boardwalk across the Egret Marsh', 'The Egret Marsh Boardwalk.'],
+    ['red-rock-arch', 'Red rock country in the desert', 'Red rock country, near the Red Rock Arch.'],
+    ['coral-cay-lagoon', 'A waterfall into a lagoon on Coral Cay', "Coral Cay's Inner Lagoon and its falls."],
+  ].filter((p) => existsSync(join(ROOT, 'media/cla/world', p[0] + '.jpg')));
+  const figs = PICS.map(([f, alt, cap]) => `<figure><img class="shot" src="/media/cla/world/${f}.jpg" alt="${esc(alt)} in City Life Auto" width="1296" height="${f === 'sunset-beach-pier' ? 732 : 726}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('\n');
+  wikiPage('world', 'The world in pictures', `City Life Auto is one city and the country round it: beach towns, a desert, redwood forests, mountains and islands. These are ${PICS.length} places in it.`,
+    `<p>Every place here can be reached in the game by road, rail, boat or on foot. How to get about is on the <a href="${BASE}getting-around/">getting around</a> page, and what each kind of place is for is on the <a href="${BASE}places/">places</a> page.</p>\n${figs}`,
+    `${PICS.length} pictures`, "These pictures are drawn by the game's own renderer from the live world, without its people and traffic.");
+}
+
+worldPage();
 await vehicles();
 weapons();
 fishPage();

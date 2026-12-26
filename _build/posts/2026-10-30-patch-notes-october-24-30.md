@@ -19,7 +19,7 @@ After three weeks of adding things, this week went on making them easier to reac
 - The Neon Strip was overhauled: new neon signs, lantern alleys and a flagship arcade you can walk into.
 - The insides of buildings are each their own now, not one room reused.
 - Bathhouses you can walk into.
-- Caves have their own art and light, the falls and cliffs were redone by hand, and salmon go up the falls.
+- Caves have their own art and light, the falls and cliffs were redone one at a time, and salmon go up the falls.
 - Waves swell and curl, doors open, and facades are dressed up.
 - A place to wake up in every region, shown on a spawn map.
 - Better horses, new cars and boats, and more looks for helicopters and planes.
