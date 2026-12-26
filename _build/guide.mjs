@@ -60,12 +60,15 @@ ${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 i
 ` + FOOT;
   write(path, html);
 }
+// what the hub's search looks through: every topic, by its name and its section
+writeFileSync(join(ROOT, 'guide/city-life-auto/index-guide.json'), JSON.stringify(order.flatMap((s) => s.entries.map((e) => ({ t: e.t, s: s.title, u: `/guide/city-life-auto/${SECTIONS[s.id][0]}/#${e.id}` })))));
 // the hub
 write('/guide/city-life-auto/', HEAD('City Life Auto guide - how to play, earn, and stay out of trouble', 'The complete City Life Auto guide: getting around, jobs and money, crime and the police, places, activities, property and items.', '/guide/city-life-auto/')
   + `<p class="crumbs"><a href="/guide/">Guides</a> › City Life Auto</p>
 <h1>CITY LIFE AUTO GUIDE</h1>
 <p class="lede">Everything the game's own in-game Guide knows, on the web: how to get around, every way to make money, how crime and the police work, and what there is to do and own. New to the game? Start with <a href="/guide/city-life-auto/getting-around/">Getting around</a>, then <a href="/guide/city-life-auto/ways-to-earn/">Ways to earn</a>.</p>
 <p><img class="shot" src="/media/cla/northshore-station.jpg" alt="Northshore Station and its platforms by the beach, in City Life Auto" width="912" height="518" loading="lazy"></p>
+<div class="guide-search"><label class="sr-only" for="gq">Search the guide</label><input id="gq" type="search" placeholder="Search the guide: a car, a fish, a job, a place..." autocomplete="off"><div id="gr" class="guide-results" hidden></div></div>
 <div class="cards">
 ${order.map((s) => `<a class="card" href="/guide/city-life-auto/${SECTIONS[s.id][0]}/"><strong>${esc(s.title)}</strong><span>${esc(s.blurb)}</span><em>${s.entries.length} topics</em></a>`).join('\n')}
 </div>
@@ -76,6 +79,21 @@ ${DATA_PAGES.map((d) => `<a class="card" href="/guide/city-life-auto/${d.slug}/"
 </div>
 <h2>THE FIRST TEN MINUTES</h2>
 <p>A new character arrives by train at the station you choose and is asked one question: what brings you to town? The answer sets your first goal - at most three short steps - and how you earn your first car: bought cheap at the station's used lot, or taken from the alley behind it. After that the city is yours. Your phone's <strong>What's next</strong> app always has three ideas for what to do, the <strong>Jobs</strong> app lists work with its pay, and the <strong>Guide</strong> app holds everything on these pages.</p>
+<script>
+(function () {
+  var q = document.getElementById('gq'), r = document.getElementById('gr'), all = null, asked = false;
+  function load() { if (asked) return; asked = true; Promise.all(['index-guide.json', 'index-data.json'].map(function (f) { return fetch('/guide/city-life-auto/' + f).then(function (x) { return x.ok ? x.json() : []; }, function () { return []; }); })).then(function (p) { all = p[0].concat(p[1]); show(); }); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show() {
+    var w = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
+    if (!w.length || !all) { r.hidden = true; r.innerHTML = ''; return; }
+    var hit = all.filter(function (e) { var t = (e.t + ' ' + e.s).toLowerCase(); return w.every(function (x) { return t.indexOf(x) >= 0; }); }).slice(0, 40);
+    r.hidden = false;
+    r.innerHTML = hit.length ? hit.map(function (e) { return '<a href="' + e.u + '"><strong>' + esc(e.t) + '</strong><em>' + esc(e.s) + '</em></a>'; }).join('') : '<p>Nothing by that name. Try one word, like "taxi" or "bass".</p>';
+  }
+  q.addEventListener('focus', load); q.addEventListener('input', function () { load(); show(); });
+})();
+</script>
 <p>More help: <a href="/games/city-life-auto/">about the game</a>, <a href="/games/city-life-auto/#controls">controls</a> and <a href="/games/city-life-auto/#faq">frequently asked questions</a>.</p>
 ` + FOOT);
 // every guide on the site

@@ -2,7 +2,7 @@
 //   node _build/build.mjs            (from the repo's root; no dependencies)
 // A post is _build/posts/<date>-<slug>.md: a few "key: value" lines, a blank line, then Markdown.
 //   title, date (YYYY-MM-DD), kind (news | patch | devlog), game (optional), summary (one or two sentences),
-//   image (optional, for sharing: /media/...), updated (optional)
+//   image (optional, for sharing: /media/...), updated (optional), pin (optional: 1, 2, 3 - shown first, under START HERE)
 // It is written to /news/<slug>/index.html. The other pages of the site are plain HTML files and stay as they are;
 // the City Life Auto guide is written by the game's own tool (tools/site-guide.mjs in the game's repo).
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -133,8 +133,10 @@ ${play ? `<p><a class="${play[2]}" href="${play[0]}">${play[1]}</a></p>\n` : ''}
 
 function listPage(path, heading, lede, posts, desc) {
   const tabs = `<p class="tabs">${[['/news/', 'All'], [KINDS.patch.list, 'Patch notes'], [KINDS.devlog.list, 'Dev blog']].map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</p>`;
+  const pinned = path === KINDS.patch.list ? [] : posts.filter((p) => p.pin).sort((x, y) => +x.pin - +y.pin);
+  const start = pinned.length ? `<h2>START HERE</h2>\n<div class="cards">\n${pinned.map((p) => `<a class="card" href="/news/${p.slug}/"><strong>${esc(p.title)}</strong><span>${inline(p.summary)}</span></a>`).join('\n')}\n</div>\n<h2>${path === '/news/' ? 'LATEST' : 'ALL POSTS'}</h2>\n` : '';
   const items = posts.map((p) => `<article><h2><a href="/news/${p.slug}/">${esc(p.title.toUpperCase())}</a></h2><p class="post-meta"><time datetime="${p.date}">${longDate(p.date)}</time> · ${KINDS[p.kind].label}${p.game ? ' · ' + esc(p.game) : ''}</p><p>${inline(p.summary)}</p></article>`).join('\n');
-  write(path, page({ title: `${heading} - Dead Baron`, desc, path, main: `<h1>${esc(heading.toUpperCase())}</h1>\n<p class="lede">${esc(lede)}</p>\n${tabs}\n<div class="post-list">\n${items}\n</div>` }));
+  write(path, page({ title: `${heading} - Dead Baron`, desc, path, main: `<h1>${esc(heading.toUpperCase())}</h1>\n<p class="lede">${esc(lede)}</p>\n${tabs}\n${start}<div class="post-list">\n${items}\n</div>` }));
 }
 
 function feed(posts) {
