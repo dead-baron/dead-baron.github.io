@@ -16,6 +16,8 @@ says what is live: never generate from a branch that has not been merged.
 | `all.mjs --game` | all of the above, in order | |
 
 `lib.mjs` is the frame every page shares (the head, the header with the logo, City Life Auto's own bar, the footer).
+`wiki.mjs` also writes a picture for every weapon, fish and item (`media/cla/wiki/icons/`) from the game's own
+inventory art, and draws a horse, a tank's turret and a helicopter's blades the way the game does.
 `wikipages.mjs` is the guide's tree, its side menu and its frame: a guide page is added there once.
 
 ## The look
