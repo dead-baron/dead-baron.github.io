@@ -31,13 +31,13 @@ const EMBLEM = 'The Dead Baron emblem: a winged skeleton in pink sunglasses givi
 export const FOOTER = `<footer class="foot"><div class="wrap">
 <div><img src="/brand/emblem.png" width="124" height="85" alt="${EMBLEM}" loading="lazy"><p>Dead Baron is a one-person game studio making the games its founder always wanted to play.</p></div>
 <div><h2>City Life Auto</h2><ul><li><a href="${PLAY}">Play free</a></li><li><a href="/games/city-life-auto/">About the game</a></li><li><a href="/guide/city-life-auto/">Guide</a></li><li><a href="/news/patch-notes/">Patch notes</a></li></ul></div>
-<div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/about/">About Dead Baron</a></li><li><a href="/news/">News</a></li><li><a href="/news/dev-blog/">Dev blog</a></li><li><a href="/press/">Press kit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 <div><h2>Small print</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/feed.xml">News feed</a></li></ul></div>
 <p class="legal">© 2026 Dead Baron</p>
 </div></footer>`;
 // theme: 'studio' (charcoal) or 'cla' (the game's navy and gold, with its own bar: `bar` is the bar's current address);
 // width: 'wide' or 'read' (a column for reading); main goes inside <main><div class="wrap ...">
-export function page({ title, desc, path, image, type = 'website', current = '', theme = 'studio', bar = '', width = 'wide', robots = '', extraHead = '', script = false, main }) {
+export function page({ title, desc, path, image, type = 'website', current = '', theme = 'studio', bar = '', width = 'wide', robots = '', extraHead = '', script = true, main }) {
   const og = image || '/media/og-image.jpg';
   const gamebar = theme === 'cla' ? `<div class="gamebar"><div class="wrap"><a class="name" href="/games/city-life-auto/">City Life Auto</a>${GAMEBAR.map(([h, t]) => `<a href="${h}"${h === bar ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></div>\n` : '';
   return `<!doctype html>

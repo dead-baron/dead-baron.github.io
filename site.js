@@ -19,3 +19,12 @@
   // a result on the page you are on: close the list and go to it
   r.addEventListener('click', function () { r.hidden = true; });
 })();
+
+// short films in a page play only while they are on screen (and not at all for someone who asked for less motion)
+(function () {
+  var v = document.querySelectorAll('video[data-inview]');
+  if (!v.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); }); }, { threshold: 0.35 });
+  v.forEach(function (x) { io.observe(x); });
+})();
