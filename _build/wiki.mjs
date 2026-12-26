@@ -216,7 +216,7 @@ console.log(`the search's index: ${INDEX.length} rows`);
 // every topic and every row, A to Z
 {
   const guide = JSON.parse(readFileSync(join(ROOT, 'guide/city-life-auto/index-guide.json'), 'utf8'));
-  const all = guide.concat(INDEX).filter((e) => /[a-z0-9]/i.test(e.t[0])).sort((x, y) => x.t.localeCompare(y.t, 'en', { sensitivity: 'base' }));
+  const all = guide.filter((e) => e.s !== 'Guide page').concat(INDEX).filter((e) => /[a-z0-9]/i.test(e.t[0])).sort((x, y) => x.t.localeCompare(y.t, 'en', { sensitivity: 'base' }));
   const by = new Map();
   for (const e of all) { const c = /[a-z]/i.test(e.t[0]) ? e.t[0].toUpperCase() : '0-9'; if (!by.has(c)) by.set(c, []); by.get(c).push(e); }
   const letters = [...by.keys()];

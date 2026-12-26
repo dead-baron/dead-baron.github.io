@@ -3,8 +3,11 @@ date: 2026-11-04
 kind: news
 game: City Life Auto
 summary: The old tutorial tour is gone. New players arrive by train, answer one question, and earn their first car their own way.
+image: /media/cla/northshore-station.jpg
 
 <p>The first minutes of a game decide whether people stay, so we rebuilt them from scratch. The old guided tour of the city is gone. Instead, the tutorial is simply your first goal.</p>
+
+![Northshore Station and its platforms by the beach](/media/cla/northshore-station.jpg "Northshore Station, on the coast line.")
 
 <p>A new character arrives by train at the station they choose - in the city by Greenfield Park, on the coast, in the desert or out in the country. As you step off, the game asks one question: <em>what brings you to town?</em> Your answer sets a first goal of at most three steps, and it decides how you get your first car. Honest work points you to the used-car lot by the station, where a cheap car is waiting. A life of crime points you to the alley behind it.</p>
 

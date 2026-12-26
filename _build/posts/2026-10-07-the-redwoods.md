@@ -3,8 +3,11 @@ date: 2026-10-07
 kind: news
 game: City Life Auto
 summary: The first designed nature areas: old-growth redwoods, light through the canopy, a waterfall in a basalt gorge, and things to find.
+image: /media/cla/world/redwood-falls.jpg
 
 <p>City Life Auto isn't only a city. This week the countryside got its first hand-designed places.</p>
+
+![Redwood Creek Falls among the redwoods of Highland Woods](/media/cla/world/redwood-falls.jpg "Redwood Creek Falls, as it looks in December.")
 
 <p><img class="shot" src="/media/cla/redwood-falls.jpg" alt="Redwood Creek Falls and its campsite in Highland Woods" width="912" height="518" loading="lazy"></p>
 

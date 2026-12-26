@@ -6,6 +6,8 @@ updated: 2026-12-26
 
 Dead Baron's games are meant to be free, and to stay free as more people play them. That only works if running them is cheap. So before anything big was built, a small game was made to find out how cheap multiplayer could get.
 
+![The Neon Asteroids title card](/media/neon-asteroids-poster.jpg "Neon Asteroids, the test.")
+
 [Neon Asteroids](/neon-asteroids/) is a one-against-one arcade shooter in a single web page. There is no game server. When you play someone online, your two devices talk straight to each other. That keeps the lag low and the hosting bill at zero, and it turned out to be the hardest part of the game to get right.
 
 ## Why no server

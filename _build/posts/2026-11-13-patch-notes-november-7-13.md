@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: A reason to come back tomorrow: careers with ranks, six contacts with mission chains, daily and weekly goals, district reputation, an event calendar and seasons. Chat and emotes for everyone, too.
 updated: 2026-12-26
+image: /media/cla/world/sunset-beach-pier.jpg
 
 Until this week the city was a sandbox with nothing to work toward. This week gave it a long game.
+
+![Sunset Beach and its pier](/media/cla/world/sunset-beach-pier.jpg "Sunset Beach and its pier, as they look in December.")
 
 ## Progression
 

@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: Every district of the new world was designed street by street this week, and the wilds got the same care. Also new: skateboarding, casinos, arcades, bank heists, crews, skills, horses and surfing.
 updated: 2026-12-26
+image: /media/cla/world/old-town-market.jpg
 
 Last week the world got bigger. This week it got specific. District by district, the streets were designed one at a time instead of coming out of a generator, and each district was given the things that make it that place.
+
+![Old Town Market on its cobbled square](/media/cla/world/old-town-market.jpg "Old Town Market, as it looks in December.")
 
 ## The city, district by district
 

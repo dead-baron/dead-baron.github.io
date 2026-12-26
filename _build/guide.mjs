@@ -6,7 +6,7 @@ import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, esc, page, write, gameRoot } from './lib.mjs';
-import { DATA_PAGES, SECTIONS, BASE, NAME, guidePage } from './wikipages.mjs';
+import { DATA_PAGES, SECTIONS, BASE, NAME, TREE, guidePage } from './wikipages.mjs';
 
 const GAME = gameRoot();
 const U = (p) => pathToFileURL(resolve(GAME, p)).href;
@@ -38,7 +38,8 @@ for (const s of order) {
 ${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 id="${e.id}">${esc(e.t)}</h2>\n<p>${body(e.b)}</p>`; }).join('\n')}` }));
 }
 // what the search looks through: every topic, by its name and its section
-writeFileSync(join(ROOT, 'guide/city-life-auto/index-guide.json'), JSON.stringify(order.flatMap((s) => s.entries.map((e) => ({ t: e.t, s: s.title, u: `${BASE}${SECTIONS[s.id][0]}/#${e.id}` })))));
+const pagesOf = TREE.flatMap(([g, l]) => l.filter(([slug]) => slug).map(([slug, n]) => ({ t: n, s: 'Guide page', u: `${BASE}${slug}/` })));
+writeFileSync(join(ROOT, 'guide/city-life-auto/index-guide.json'), JSON.stringify(pagesOf.concat(order.flatMap((s) => s.entries.map((e) => ({ t: e.t, s: s.title, u: `${BASE}${SECTIONS[s.id][0]}/#${e.id}` }))))));
 
 // the controls: a page of the guide, and the same table on the game's page
 const ROWS = [['Move / run', 'move'], ['Sprint', 'sprint'], ['Dive out of the way', 'dive'], ['Interact, talk, pick up', 'action'], ['Get in or out of a vehicle', 'vehicle'], ['Gas', 'gas'], ['Brake / reverse', 'brake'], ['Horn', 'horn'], ['Aim', 'aim'], ['Fire / attack', 'fire'], ['Reload', 'reload'], ['Next weapon', 'nextw'], ['Throw', 'throw'], ['Use an item', 'use'], ['Inventory', 'bag'], ['Phone', 'phone'], ['Map', 'map'], ['Flashlight', 'light'], ['Chat', 'chat'], ['Emotes', 'emote'], ['Menu', 'hub']];

@@ -122,7 +122,7 @@ function postPage(p, newer, older) {
     author: { '@type': 'Organization', name: 'Dead Baron', url: SITE + '/about/' }, publisher: { '@type': 'Organization', name: 'Dead Baron', url: SITE + '/' } };
   const pager = `<nav class="pager" aria-label="More posts">${older ? `<a href="/news/${older.slug}/"><span>Before this</span>${esc(older.title)}</a>` : '<span></span>'}${newer ? `<a href="/news/${newer.slug}/"><span>After this</span>${esc(newer.title)}</a>` : '<span></span>'}</nav>`;
   const main = `<p class="crumbs"><a href="/news/">News</a> / <a href="${kind.list}">${kind.label}</a></p>
-<h1>${esc(p.title)}</h1>
+<h1>${esc(p.title).replace(/([A-Z][a-z]+ \d+-(?:[A-Z][a-z]+ )?\d+)/, '<span class="nb">$1</span>')}</h1>
 <p class="post-meta">${meta}</p>
 <p class="lede">${inline(p.summary)}</p>
 ${markdown(p.body)}
@@ -206,6 +206,14 @@ function sitemap(posts) {
 
 const posts = readPosts();
 const hand = pages(posts);
+// the page GitHub Pages shows for an address that isn't there
+writeFileSync(join(ROOT, '404.html'), page({ title: 'Nothing at this address - Dead Baron', desc: 'There is no page at this address on deadbaron.com.', path: '/404.html', robots: 'noindex',
+  main: `<div class="studio">
+<img class="mascot" src="/brand/emblem.png" width="372" height="255" alt="The Dead Baron emblem: a winged skeleton in pink sunglasses giving a peace sign">
+<div><h1>Nothing at this address</h1>
+<p class="lede">The page may have moved when the site was rebuilt. These are the places most people are looking for.</p>
+<p class="actions"><a class="btn" href="https://play.deadbaron.com/">Play City Life Auto</a><a class="btn quiet" href="/guide/city-life-auto/">The guide</a><a class="btn quiet" href="/news/">News</a><a class="btn quiet" href="/">Home</a></p></div>
+</div>` }));
 posts.forEach((p, i) => postPage(p, posts[i - 1], posts[i + 1]));
 listPage('/news/', 'News', "What's new in our games, and how they are being made.", posts, "Patch notes, the developer blog and news for City Life Auto and Dead Baron's other games.");
 listPage(KINDS.patch.list, 'Patch notes', 'What changed in City Life Auto, week by week.', posts.filter((p) => p.kind === 'patch'), 'City Life Auto patch notes: what was added, changed and fixed each week.');

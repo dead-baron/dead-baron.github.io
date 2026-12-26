@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: The whole interface was rebuilt round one hub and new touch controls. The Neon Strip was overhauled, music arrived in the world, and six more jobs opened.
 updated: 2026-12-26
+image: /media/cla/world/market-square.jpg
 
 After three weeks of adding things, this week went on making them easier to reach. Most of it came from notes taken while playing on a phone.
+
+![Market Square in Midtown](/media/cla/world/market-square.jpg "Market Square in Midtown, as it looks in December.")
 
 ## A new interface
 

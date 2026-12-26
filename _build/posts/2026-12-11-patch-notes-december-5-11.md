@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: The beta opened on December 11. The week before it went on a security pass, a server that holds a hundred players, lighter crowds on phones and the first trailer.
 updated: 2026-12-26
+image: /media/cla/play/midtown-avenue.jpg
 
 A short list this week, because most of the work was checking things, not adding them.
+
+![A taxi on a Midtown avenue, seen from above](/media/cla/play/midtown-avenue.jpg "A Midtown avenue, in December's build.")
 
 ## The beta
 

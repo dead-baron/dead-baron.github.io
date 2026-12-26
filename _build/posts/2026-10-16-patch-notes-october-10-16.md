@@ -3,8 +3,11 @@ kind: patch
 game: City Life Auto
 summary: The whole world was rebuilt bigger and went live on October 15. The same week brought helicopters and planes, homes you can walk into and decorate, and a set of honest jobs.
 updated: 2026-12-26
+image: /media/cla/world/world-map.jpg
 
 The biggest change this week is the ground itself. The first city was two islands. On October 15 the game switched to a new world many times the size, with the old places moved to new spots in it.
+
+![The map of the whole world of City Life Auto](/media/cla/world/world-map.jpg "The world on the game's own map, as it is drawn in December.")
 
 ## A new world
 

@@ -62,6 +62,8 @@ The Markdown is a small one: `##` and `###` headings, paragraphs, `-` and `1.` l
 - **True and plain.** Posts are about decisions and craft. Describe how a thing is made in words that are true of it:
   "designed", "built", "drawn by the game".
 - **Plain words, the site's voice.** Short sentences, " - " for a dash, American English, no other games' names.
+- **Show it and point to it.** A patch-notes section about something a player can do ends with "In the guide:" and a link to that
+  topic, and the week's headline gets a short film where the game's `tools/capture.mjs` has a scene for it.
 - **Pictures are the game's own.** Screenshots, the renderer's sprites (`wiki.mjs`), and pictures of the live world.
 
 ## Pictures of the world
