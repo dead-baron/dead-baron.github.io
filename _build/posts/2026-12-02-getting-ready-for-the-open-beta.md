@@ -3,8 +3,11 @@ date: 2026-12-02
 kind: news
 game: City Life Auto
 summary: Casino games at the table, a single proper cinema screen, doors you can find, and a long list of fixes from playtesting.
+image: /media/cla/play/bay-speedboat.jpg
 
 <p>The open beta - Season 0 - is close, and this week went into the details that make a city feel finished. Most of it came straight from playtest notes.</p>
+
+![A speedboat and its wake on the bay](/media/cla/play/bay-speedboat.jpg "On the bay, in December's build.")
 
 <h2>CASINO GAMES AT THE TABLE</h2>
 
