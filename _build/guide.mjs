@@ -14,7 +14,10 @@ const { guideSections } = await import(U('shared/guide.js'));
 const { KB, PAD, TOUCH } = await import(U('shared/controls.js'));
 
 const keyOf = (a) => KB[a] || a.toUpperCase();
-const body = (s) => esc(s).replace(/\[\[(\w+)\]\]/g, (_, a) => `<kbd>${esc(keyOf(a))}</kbd>`);
+const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
+// a control in the text: the keyboard's key, with the gamepad's button and the touch button's name beside it for the
+// guide's "Controls shown for" switch (site.js)
+const body = (s) => esc(s).replace(/\[\[(\w+)\]\]/g, (_, a) => `<kbd data-kb="${esc(keyOf(a))}" data-pad="${esc(one(PAD[a]) || keyOf(a))}" data-touch="${esc(one(TOUCH[a]) || keyOf(a))}">${esc(keyOf(a))}</kbd>`);
 
 // a picture at the head of each section: [file under /media/cla/, what it shows]
 const PICS = {
@@ -34,7 +37,7 @@ for (const s of order) {
   const [slug, title, intro] = SECTIONS[s.id];
   write(BASE + slug + '/', guidePage({ slug, title, desc: `${s.blurb} ${intro}`.slice(0, 155).replace(/\s+\S*$/, '') + '.', lede: esc(intro),
     toc: s.entries.map((e) => [e.id, e.t]),
-    body: `${picOf(s.id)}<p class="note">Controls are shown for keyboard and mouse. On a gamepad or a phone the game shows that device's button: see <a href="${BASE}controls/">Controls</a>.</p>
+    body: `${picOf(s.id)}<p class="note">Buttons in the text follow the switch in the guide's menu: keyboard, gamepad or touch. All three side by side are on the <a href="${BASE}controls/">Controls</a> page.</p>
 ${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 id="${e.id}">${esc(e.t)}</h2>\n<p>${body(e.b)}</p>`; }).join('\n')}` }));
 }
 // what the search looks through: every topic, by its name and its section
