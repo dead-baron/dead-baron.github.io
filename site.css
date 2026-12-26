@@ -105,3 +105,17 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: var(
 .veh { display: block; margin: 0 auto 8px; max-width: 100%; height: 120px; width: auto; object-fit: contain; image-rendering: pixelated; }
 .tagx { font-size: 12px; color: var(--amber); }
 td strong { color: var(--ink); }
+
+/* ---- The guide's search ---- */
+.guide-search { margin: 18px 0; }
+.guide-search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 10px; }
+.guide-search input:focus { outline: none; border-color: var(--cyan); }
+.guide-results { margin-top: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; max-height: 60vh; overflow-y: auto; }
+.guide-results a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.guide-results a:last-child { border-bottom: 0; }
+.guide-results a:hover, .guide-results a:focus-visible { background: rgba(29,233,255,.08); outline: none; }
+.guide-results strong { color: var(--ink); font-weight: 600; }
+.guide-results em { color: var(--dim); font-style: normal; font-size: 13px; white-space: nowrap; }
+.guide-results p { margin: 0; padding: 12px 14px; color: var(--dim); }
+tr:target td, .veh-card:target { background: rgba(29,233,255,.10); }
+h2[id], tr[id], .veh-card[id] { scroll-margin-top: 16px; }

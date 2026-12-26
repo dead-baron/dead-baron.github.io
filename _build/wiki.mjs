@@ -19,7 +19,10 @@ const { ITEMS, WEAPONS, SHOPS, ITEM_CATS, itemCat } = items;
 
 const BASE = '/guide/city-life-auto/';
 const META = Object.fromEntries(DATA_PAGES.map((d) => [d.slug, d]));
-const table = (head, rows) => `<div class="table-wrap"><table>\n<tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>\n${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</table></div>`;
+// (ids: one per row, so the guide's search and other pages can link to a row)
+const table = (head, rows, ids) => `<div class="table-wrap"><table>\n<tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>\n${rows.map((r, k) => `<tr${ids ? ` id="${ids[k]}"` : ''}>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</table></div>`;
+const INDEX = [];   // the search's entries from these pages
+const note = (t, s, slug, id) => { INDEX.push({ t, s, u: `${BASE}${slug}/#${id}` }); return id; };
 const metres = (px) => Math.round(px / TILE);
 const out10 = (v, top) => Math.max(1, Math.round((v / top) * 10));
 
@@ -100,7 +103,7 @@ async function vehicles() {
       const pic = pictureOf(d, k++); n++;
       const img = pic ? `<img class="veh" src="/media/cla/wiki/vehicles/${d.id}.png" alt="${esc(d.name)} in City Life Auto"${Array.isArray(pic) ? ` width="${pic[0]}" height="${pic[1]}"` : ''} loading="lazy">` : '';
       const stats = [`Speed ${out10(d.max, topV)}/10`, `Acceleration ${out10(d.accel, topA)}/10`, `Toughness ${d.hp}`, `${d.seats} seat${d.seats === 1 ? '' : 's'}`].join(' · ');
-      return `<div class="card veh-card">${img}<strong>${esc(d.name)}</strong><span class="price">${d.price ? money(d.price) : 'Not for sale'}</span><span>${stats}</span>${d.blurb ? `<em>${esc(d.blurb[0].toUpperCase() + d.blurb.slice(1))}.</em>` : ''}</div>`;
+      return `<div class="card veh-card" id="${note(d.name, 'Vehicles', 'vehicles', 'v-' + d.id)}">${img}<strong>${esc(d.name)}</strong><span class="price">${d.price ? money(d.price) : 'Not for sale'}</span><span>${stats}</span>${d.blurb ? `<em>${esc(d.blurb[0].toUpperCase() + d.blurb.slice(1))}.</em>` : ''}</div>`;
     }).join('\n');
     parts.push(`<h2 id="${id}">${esc(name.toUpperCase())}</h2>\n<p class="note">${list.length} here. Speed and acceleration are out of 10 against the best in this group; toughness is how much damage it takes.</p>\n<div class="cards veh-cards">\n${cards}\n</div>`);
   }
@@ -131,7 +134,7 @@ function weapons() {
       w.mag ?? '-',
       soldAt('weapon', w.id),
     ]);
-    parts.push(`<h2>${esc(name.toUpperCase())}</h2>\n${table(['Weapon', 'Damage', 'Reach', 'Uses a second', 'Magazine', 'Sold at'], rows)}`);
+    parts.push(`<h2>${esc(name.toUpperCase())}</h2>\n${table(['Weapon', 'Damage', 'Reach', 'Uses a second', 'Magazine', 'Sold at'], rows, list.map((w) => note(w.name, 'Weapons', 'weapons', 'w-' + w.id)))}`);
   }
   wikiPage('weapons', 'Weapons', `The ${n} weapons in City Life Auto, from bare fists to a bazooka, with the numbers the game uses for each.`,
     `<p>Damage is out of an ordinary person's 100 health; a shotgun's is per pellet. Reach is in metres - a metre is one tile of the map. If you are arrested, illegal weapons are taken for good and legal ones are sent to your stash. How the police respond to what you do with them is on <a href="${BASE}the-law/">the law</a> page.</p>
@@ -151,7 +154,7 @@ function fishPage() {
     parts.push(`<h2 id="${RARITY[r].toLowerCase()}">${RARITY[r].toUpperCase()} FISH</h2>\n` + table(['Fish', 'Where', 'When', 'Bait', 'Weight', 'Sells for'], of.map((f) => [
       `<strong>${esc(f.name)}</strong>`, esc(f.waters.map(water).join(', ')), WHEN[f.when] || esc(f.when), esc(baitFor(f).join(', ') || '-'),
       `${f.lb[0]}-${f.lb[1]} lb`, `${money(fishValue(f, f.lb[0]))}-${money(fishValue(f, f.lb[1]))}`,
-    ])));
+    ]), of.map((f) => note(f.name, 'Fish', 'fish', 'f-' + f.id))));
   }
   const rods = table(['Rod', 'Made for fish up to', 'Best in', 'Sold at'], Object.entries(RODS).map(([id, r]) => [`<strong>${esc(r.name)}</strong>`, `${r.lb} lb`, esc((r.best || []).map(water).join(', ') || 'anywhere'), soldAt('weapon', id) !== '-' ? soldAt('weapon', id) : soldAt('item', id)]));
   const baits = table(['Bait', 'Sold at'], Object.keys(BAITS).map((id) => [`<strong>${esc(ITEMS[id]?.name || id)}</strong>`, soldAt('item', id)]));
@@ -173,7 +176,7 @@ function itemsPage() {
     const of = Object.entries(ITEMS).filter(([id, it]) => it.name && itemCat(id) === c.id).sort((a, b) => a[1].name.localeCompare(b[1].name));
     if (!of.length) continue; n += of.length;
     toc.push(`<a href="#${c.id}">${esc(c.name)}</a>`);
-    parts.push(`<h2 id="${c.id}">${esc(c.name.toUpperCase())}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)])));
+    parts.push(`<h2 id="${c.id}">${esc(c.name.toUpperCase())}</h2>\n` + table(['Item', 'What it does', 'Sells for', 'Sold at'], of.map(([id, it]) => [`<strong>${esc(it.name)}</strong>`, does(it), it.sell ? money(it.sell) : '-', soldAt('item', id)]), of.map(([id, it]) => note(it.name, c.name, 'item-list', 'i-' + id))));
   }
   const shops = Object.values(SHOPS).filter((s) => (s.buy || []).length).map((s) => [`<strong>${esc(s.title)}</strong>`, esc([...new Set(s.buy.map((b) => (b.kind === 'vehicle' ? VEHICLES[b.id]?.name : b.kind === 'weapon' ? WEAPONS[b.id]?.name : b.kind === 'ammo' ? `${WEAPONS[b.id]?.name || b.id} ammunition` : ITEMS[b.id]?.name)).filter(Boolean))].slice(0, 8).join(', ')) + (s.buy.length > 8 ? ` and more` : '')]);
   wikiPage('item-list', 'Items and shops', `The ${n} things a character can carry in City Life Auto, by kind: what each does, what it sells for and which shops stock it.`,
@@ -188,6 +191,7 @@ ${table(['Shop', 'Stocks'], shops)}`, `${n} items, ${shops.length} shops`);
 // (the pictures: the game's tools/area-shot.mjs over the live world - how to remake them is in _build/README.md)
 function worldPage() {
   const PICS = [
+    ['world-map', 'The whole world on the game\'s own map', 'The whole world, as the map in the game draws it.'],
     ['neon-strip-night', 'The Neon Strip after dark', 'The Neon Strip after dark.'],
     ['market-square', 'Market Square in Midtown', 'Market Square, in Midtown.'],
     ['old-town-market', 'Old Town Market on its cobbled square', "Old Town Market, on Old Town's cobbled square."],
@@ -201,8 +205,8 @@ function worldPage() {
     ['red-rock-arch', 'Red rock country in the desert', 'Red rock country, near the Red Rock Arch.'],
     ['coral-cay-lagoon', 'A waterfall into a lagoon on Coral Cay', "Coral Cay's Inner Lagoon and its falls."],
   ].filter((p) => existsSync(join(ROOT, 'media/cla/world', p[0] + '.jpg')));
-  const figs = PICS.map(([f, alt, cap]) => `<figure><img class="shot" src="/media/cla/world/${f}.jpg" alt="${esc(alt)} in City Life Auto" width="1296" height="${f === 'sunset-beach-pier' ? 732 : 726}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('\n');
-  wikiPage('world', 'The world in pictures', `City Life Auto is one city and the country round it: beach towns, a desert, redwood forests, mountains and islands. These are ${PICS.length} places in it.`,
+  const figs = PICS.map(([f, alt, cap]) => `<figure><img class="shot" src="/media/cla/world/${f}.jpg" alt="${esc(alt)} in City Life Auto" width="${f === 'world-map' ? 1600 : 1296}" height="${f === 'sunset-beach-pier' ? 732 : f === 'world-map' ? 980 : 726}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('\n');
+  wikiPage('world', 'The world in pictures', `City Life Auto is one city and the country round it: beach towns, a desert, redwood forests, mountains and islands. Here is the whole of it, and ${PICS.length - 1} places in it.`,
     `<p>Every place here can be reached in the game by road, rail, boat or on foot. How to get about is on the <a href="${BASE}getting-around/">getting around</a> page, and what each kind of place is for is on the <a href="${BASE}places/">places</a> page.</p>\n${figs}`,
     `${PICS.length} pictures`, "These pictures are drawn by the game's own renderer from the live world, without its people and traffic.");
 }
@@ -212,3 +216,5 @@ await vehicles();
 weapons();
 fishPage();
 itemsPage();
+writeFileSync(join(ROOT, 'guide/city-life-auto/index-data.json'), JSON.stringify(INDEX));
+console.log(`the search's index: ${INDEX.length} rows`);
