@@ -2,6 +2,7 @@
 // it comes from the game's data, so the web guide says what the live game does. One page per Guide section, the guide's
 // home, Getting started and Controls; the data pages are _build/wiki.mjs. All of them share one frame (wikipages.mjs).
 //   node _build/guide.mjs --game /path/to/the/live/game     (a checkout of the game's main branch: what players have)
+//   ... --world /a/folder/with/the/kept/world              (after a world update: see WORLD below)
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,6 +12,7 @@ import { DATA_PAGES, SECTIONS, BASE, NAME, TREE, guidePage } from './wikipages.m
 const GAME = gameRoot();
 const U = (p) => pathToFileURL(resolve(GAME, p)).href;
 const { guideSections } = await import(U('shared/guide.js'));
+try { await import(U('shared/vehicles2.js')); } catch { /* an older game: one lot of vehicles */ }   // (the second lot adds itself: without it the Guide names those cars by their ids)
 const { KB, PAD, TOUCH } = await import(U('shared/controls.js'));
 
 const keyOf = (a) => KB[a] || a.toUpperCase();
@@ -18,6 +20,21 @@ const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
 // a control in the text: the keyboard's key, with the gamepad's button and the touch button's name beside it for the
 // guide's "Controls shown for" switch (site.js)
 const body = (s) => esc(s).replace(/\[\[(\w+)\]\]/g, (_, a) => `<kbd data-kb="${esc(keyOf(a))}" data-pad="${esc(one(PAD[a]) || keyOf(a))}" data-touch="${esc(one(TOUCH[a]) || keyOf(a))}">${esc(keyOf(a))}</kbd>`);
+
+// A long entry: the Guide writes each as one paragraph - right for the phone in the game, a wall of text on a web page.
+// Entries over LONG characters are cut into paragraphs at their own sentence ends, about PARA characters each; a mode's
+// name in capitals with a colon after it (Quick Play's "SURVIVAL: ...") starts its own. Not a word is changed.
+const LONG = 1400, PARA = 480;
+function paras(text) {
+  const s = String(text);
+  if (s.length <= LONG) return [s];
+  const sent = [];
+  for (const t of s.split(/(?<=[.!?]) (?=["'[]?[A-Z0-9[])/)) { if (sent.length && /\b(Sgt|Mr|Mrs|Dr|St|vs|No)\.$/.test(sent[sent.length - 1])) sent[sent.length - 1] += ' ' + t; else sent.push(t); }
+  const out = []; let cur = '';
+  for (const t of sent) { if (cur && (cur.length >= PARA || (/^[A-Z][A-Z' ]{3,}:/.test(t) && cur.length >= 160))) { out.push(cur); cur = t; } else cur = cur ? cur + ' ' + t : t; }
+  if (cur) { if (out.length && cur.length < 160) out[out.length - 1] += ' ' + cur; else out.push(cur); }
+  return out;
+}
 
 // a picture at the head of each section: [file under /media/cla/, what it shows]
 const PICS = {
@@ -29,8 +46,30 @@ const PICS = {
 };
 const picOf = (id) => { const p = PICS[id]; if (!p || !existsSync(join(ROOT, 'media/cla', p[0]))) return ''; return `<p><img class="shot" src="/media/cla/${p[0]}" alt="${esc(p[1])}" width="${p[2]}" height="${p[3]}" loading="lazy"></p>\n`; };
 
+// WORLD: what the Guide reads from the built world, kept small in _build/world.json so the guide can be written without
+// the world itself - the modes quick play's arenas are laid for (map.matchSites), the title homes that stand in it
+// (map.titleHomes) and the sewers' plan (map.sewers). Without them the Guide writes for a world with no arenas, no title
+// homes and a few streets of sewer, which is not the live one.
+//   --world <dir>: read them again from the server's kept copy of World v3 in that folder (the game's
+//   server/worldkeep.js; the copy must be this very build's, found by its key). Do it when the world has changed:
+//   world.json remembers the game's world stamp (version.json `world3`), and a different one is said out loud.
+// The Places section is written without the world: with one, the Guide counts each kind of place from the map's whole list.
+const WF = join(ROOT, '_build/world.json'), wi = process.argv.indexOf('--world');
+const stamp = (() => { try { return JSON.parse(readFileSync(join(GAME, 'version.json'), 'utf8')).world3 || ''; } catch { return ''; } })();
+if (wi > 0) {
+  const wk = await import(U('server/worldkeep.js')), v8 = await import('node:v8');
+  const f = wk.fileOf(resolve(process.argv[wi + 1]), await wk.keepKey(GAME, Number(process.env.CLA_SEED || 1337)));
+  if (!existsSync(f)) { console.log(`--world: no kept World v3 of this build there (${f})`); process.exit(1); }
+  const m = v8.deserialize(readFileSync(f)).map;   // (read only: the game's own load() removes a file it cannot read)
+  const route = (r) => ({ name: r.name, net: r.net, ...(r.door ? { door: { name: r.door.name } } : {}), ...(r.out ? { out: true } : {}), ...(r.grate ? { grate: true } : {}), ...(r.cave ? { cave: { name: r.cave.name } } : {}), manholes: (r.manholes || []).map((c) => (c.g ? { g: 1 } : {})) });
+  writeFileSync(WF, JSON.stringify({ world3: stamp, matchSites: (m.matchSites || []).map((q) => ({ name: q.name, ...(q.modes ? { modes: q.modes } : {}) })), titleHomes: (m.titleHomes || []).map((q) => ({ k: q.k, tier: q.tier })), sewers: { routes: ((m.sewers && m.sewers.routes) || []).map(route) } }) + '\n');
+}
+const WORLD = existsSync(WF) ? JSON.parse(readFileSync(WF, 'utf8')) : null;
+if (!WORLD) console.log('no _build/world.json: the guide is written for a world with no arenas and no title homes (--world)');
+else if (WORLD.world3 !== stamp) console.log(`!! the game's world is ${stamp}, _build/world.json was read from ${WORLD.world3}: read it again with --world`);
+const PLAIN = guideSections(), LIVE = WORLD ? guideSections(WORLD).map((s) => (s.id === 'places' ? PLAIN.find((q) => q.id === 'places') : s)) : PLAIN;
 // (the Guide's few lines for the people running the game - the debug menu, the server's saved views - stay in the game)
-const S = guideSections().map((s) => ({ ...s, entries: s.entries.filter((e) => !/debug menu|for the owner and admins/i.test(String(e.b))) }));
+const S = LIVE.map((s) => ({ ...s, entries: s.entries.filter((e) => !/debug menu|for the owner and admins/i.test(String(e.b))) }));
 let words = 0;
 const order = S.filter((s) => SECTIONS[s.id]);
 for (const s of order) {
@@ -38,7 +77,7 @@ for (const s of order) {
   write(BASE + slug + '/', guidePage({ slug, title, desc: `${s.blurb} ${intro}`.slice(0, 155).replace(/\s+\S*$/, '') + '.', lede: esc(intro),
     toc: s.entries.map((e) => [e.id, e.t]),
     body: `${picOf(s.id)}<p class="note">Buttons in the text follow the switch in the guide's menu: keyboard, gamepad or touch. All three side by side are on the <a href="${BASE}controls/">Controls</a> page.</p>
-${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 id="${e.id}">${esc(e.t)}</h2>\n<p>${body(e.b)}</p>`; }).join('\n')}` }));
+${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 id="${e.id}">${esc(e.t)}</h2>\n${paras(e.b).map((t) => `<p>${body(t)}</p>`).join('\n')}`; }).join('\n')}` }));
 }
 // what the search looks through: every topic, by its name and its section
 const pagesOf = TREE.flatMap(([g, l]) => l.filter(([slug]) => slug).map(([slug, n]) => ({ t: n, s: 'Guide page', u: `${BASE}${slug}/` })));
@@ -70,7 +109,7 @@ write(BASE + 'getting-started/', guidePage({ slug: 'getting-started', title: 'Ge
 <h2 id="phone">Your phone</h2>
 <p>Your character's phone is where the game keeps its help. The <strong>What's next</strong> app always has three ideas for what to do. The <strong>Jobs</strong> app lists work with its pay. The <strong>Places</strong> app finds the nearest one of each kind of place, and the map shows them all. The <strong>Guide</strong> app holds everything on these pages, so you never have to leave the game to look something up.</p>
 <h2 id="roads">Three roads, one character</h2>
-<p>Every character can climb three careers, each with eight ranks, and switch between them whenever they like:</p>
+<p>Every character can climb three careers, each with eight ranks, and keep the ranks of all three:</p>
 <ul>
 <li><strong>Crime</strong>, from Corner Kid to Kingpin: steal and sell cargo, hold up stores, take heist contracts with a crew.</li>
 <li><strong>Police</strong>, from Recruit to Chief: with a clean record you can join the force, answer calls and chase wanted players.</li>
@@ -121,4 +160,5 @@ write('/guide/', page({ title: 'Game guides - Dead Baron', desc: 'How-to-play gu
 <li><a class="card" href="${BASE}"><strong>City Life Auto</strong><span>The guide and wiki: getting started, jobs and money, crime and the police, vehicles, weapons, fish and items.</span><em>${order.length + DATA_PAGES.length + 3} pages</em></a></li>
 <li><a class="card" href="/guide/neon-asteroids/"><strong>Neon Asteroids</strong><span>Controls, scoring, rounds and online duels.</span><em>1 page</em></a></li>
 </ul>` }));
+if (WORLD) console.log(`the world (${WORLD.world3}): ${WORLD.matchSites.length} arenas, ${WORLD.titleHomes.length} title homes, ${WORLD.sewers.routes.length} sewer routes`);
 console.log(`the City Life Auto guide: ${order.length} section pages, ${order.reduce((n, s) => n + s.entries.length, 0)} topics, ~${words} words of the Guide's own; the controls table: ${ROWS.length} rows`);

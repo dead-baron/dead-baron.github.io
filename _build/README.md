@@ -15,6 +15,17 @@ says what is live: never generate from a branch that has not been merged.
 | `wiki.mjs --game` | the guide's data pages (`world/`, `vehicles/`, `weapons/`, `fish/`, `item-list/`), `a-z/`, the vehicle pictures | the game's data tables and renderer |
 | `all.mjs --game` | all of the above, in order | |
 
+**The world's part of the guide.** The in-game Guide writes some entries from the built world: Quick Play and Tank
+Wars where the world has arenas, Title homes where it has them, the sewers from their plan. `_build/world.json` keeps
+those few facts so the guide can be written without the world itself. After a world update goes live, read them again
+from the game server's kept copy of that build's world (`world3-kept-<key>.v8`, about 600 MB):
+
+    node _build/all.mjs --game /path/to/the/live/game --world /folder/with/the/kept/world
+
+`guide.mjs` says so when the game's world stamp (`version.json`, `world3`) is not the one `world.json` was read from.
+The Places page is written without the world, as it always was. `--no-pictures` writes the data pages without drawing
+their pictures again (the pages committed so far were written that way).
+
 `lib.mjs` is the frame every page shares (the head, the header with the logo, City Life Auto's own bar, the footer).
 `wiki.mjs` also writes a picture for every weapon, fish and item (`media/cla/wiki/icons/`) from the game's own
 inventory art, and draws a horse, a tank's turret and a helicopter's blades the way the game does.
