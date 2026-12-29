@@ -1,7 +1,7 @@
-title: Patch notes, December 29: The Run, the Major Incident and jobs for your title
+title: Patch notes, December 29: a mission for every title, The Cage and four doors
 kind: patch
 game: City Life Auto
-summary: Two new jobs in the Missions app. Smuggle a load by water, by road or by air without being looked at twice, or take an ambulance to a pile-up and bring everyone home. Three titles have a mission of their own, a hired pair will do a job with you, and a Master's weapons can go gold.
+summary: Two new jobs in the Missions app. Smuggle a load by water, by road or by air without being looked at twice, or take an ambulance to a pile-up and bring everyone home. Every title has a mission of its own now, a casino has a cage to empty, four clubs have opened their doors, and a hired pair will do a job with you.
 image: /media/cla/play/bay-speedboat.jpg
 
 Everything here is in the game now.
@@ -62,3 +62,36 @@ In the guide: [Secure Haul](/guide/city-life-auto/ways-to-earn/#securehaul), [VI
 - All of it is looks. None of it is for sale.
 
 In the guide: [Finishes and trails](/guide/city-life-auto/activities/#looks).
+
+## Every title has a mission of its own now
+
+- **On the Trail**, for the Hunter: something pure white was seen out in the wilds. Three signs to find on the ground, then the animal itself. Bring it down, or take its picture alive: both pay the same. If your dog is with you, it finds the signs from further off.
+- **The Blue Ribbon**, for the Farmer: a field to cut for the county fair, two rows at a time, then the pick of it on the back of a pickup, across the country, without a bruise. The judge has already seen two other farms.
+- **The Circuit**, for the Racer: three street races in one evening against three rivals, each race starting where the last one ended. Points for each, one table. No car? One is waiting at the line.
+- **Three Waters**, for the Angler: a lake, a river and the sea, three minutes at each. Only your best fish counts.
+
+In the guide: [On the Trail](/guide/city-life-auto/ways-to-earn/#onthetrail), [The Blue Ribbon](/guide/city-life-auto/ways-to-earn/#blueribbon), [The Circuit](/guide/city-life-auto/ways-to-earn/#circuit) and [Three Waters](/guide/city-life-auto/ways-to-earn/#threewaters).
+
+## The Cage
+
+- A casino keeps its cash in a cage at the far end of the floor, and there are two ways to empty it.
+- **Clean**: learn the shift change, get hold of a dealer's jacket, and bag the cage while nobody is looking. The guards walk their rounds. When one of them stops to look, stop too.
+- **Loud**: hold it up. The alarm rings at once and the guards shoot. Bring a crew, or hire two hands.
+- Clean pays more. If somebody sees you at it, it turns loud.
+
+In the guide: [The Cage](/guide/city-life-auto/ways-to-earn/#cagejob).
+
+## Something to wear from every job
+
+- The first time a mission pays, it gives you a piece of clothing no shop sells: a smuggler's cloak, a checkered flag jacket, a barnstormer's helmet, and nine more.
+- Each title's page on your phone lists its own missions now, and a tap takes you there.
+
+## Four doors
+
+- **The Back Room**, at a fence's, for a Skilled Thief or a Captain in crime. Somebody there will do the next setup of a job for you, once a day, for a price.
+- **The Bondsman's Office**, at the courthouse, for a Skilled Bounty Hunter. A word on a fugitive you are after puts them on your radar, where they really are.
+- **Major Crimes**, at the police station, for a Sergeant and up. The big jobs going on right now are on the list. Answer one, and if two or more of you stop it, you are all paid.
+- **The riders**, at the Rusty Spur. Pick one of the three clubs, wear its cut, and ride out with them.
+- Joining is free, once and for good, and there is a coat in it for you.
+
+In the guide: [Clubs](/guide/city-life-auto/activities/#clubs).
