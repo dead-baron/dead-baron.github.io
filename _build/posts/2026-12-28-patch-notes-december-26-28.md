@@ -1,7 +1,7 @@
-title: Patch notes, December 26-28: titles, homes you earn and Quick Play's arenas
+title: Patch notes, December 26-28: titles, missions and Quick Play's arenas
 kind: patch
 game: City Life Auto
-summary: Ten titles to climb, each paying out at every rank, and for seven of them homes out in the world that are earned and never sold. Quick Play moves into arenas of its own with eleven modes, and the badge and a life of crime now fit on one character.
+summary: Eleven titles to climb, each paying out at every rank, and for seven of them homes out in the world that are earned and never sold. The first missions: an armored truck of gold, and a bank vault with three ways in. Quick Play moves into arenas of its own with eleven modes.
 image: /media/cla/play/valley-horseback.jpg
 
 Everything here is in the game now.
@@ -10,7 +10,7 @@ Everything here is in the game now.
 
 ## Titles
 
-- Ten titles, one for each way of playing: Angler, Hunter, Driver, Pilot, Medic, Farmer, Treasure Hunter, Racer, Thief and Bounty Hunter. XP comes only from doing that thing, and you can climb as many as you like.
+- Ten titles out in the city, one for each way of playing: Angler, Hunter, Driver, Pilot, Medic, Farmer, Treasure Hunter, Racer, Thief and Bounty Hunter. XP comes only from doing that thing, and you can climb as many as you like.
 - Twenty ranks in four tiers: Novice, Skilled, Expert and Master. Every rank pays into your bank, and each tier adds a prize.
 - Along the way: vehicles to keep at Expert and Master, a weapon at Skilled for five of the titles, and at Master a piece of clothing that is never sold.
 - A title's weapon lives in your stash. Fall or get booked with it and it goes back there, not onto the ground.
@@ -29,6 +29,24 @@ In the guide: [Titles](/guide/city-life-auto/activities/#titles).
 - Everyone who earns the same home shares its address; inside, it is your own. You wake up inside your copy, and when you step out other players can't hurt you for 10 seconds.
 
 In the guide: [Title homes](/guide/city-life-auto/activities/#titlehomes).
+
+## Missions
+
+- The phone has a Missions app. Pick a job, do its setup, take the tip, and you have 75 seconds to bring your crew or invite everyone before it starts.
+- **Gold on Wheels**, for 1 to 4 players: scout the bank the gold leaves from, stop the armored truck on its route, open the back and carry the cases to a fence. $9,200 alone, up to $19,500 for a full crew.
+- **The Bank, Three Ways**: one vault, and you choose how. Loud, for 2 to 4: a drill, an alarm and a stand-off. The inside job, for 1 to 3: lift a guard's keycard, learn the tellers' hours, and empty the vault before the door shuts again. Quiet, for 1 or 2: at night, cut the alarm, drill in silence, and leave with no stars at all if nobody sees you.
+- A setup is kept for 48 hours, and a job that fails doesn't cost you it. The first time you finish each job pays $2,000 more.
+- The other side is worth playing too: officers and bounty hunters hear about a truck of gold first and are paid to ride with it, and an officer who catches a quiet crew in the act is paid on top of the arrest.
+
+In the guide: [Gold on Wheels](/guide/city-life-auto/ways-to-earn/#goldonwheels) and [The Bank, Three Ways](/guide/city-life-auto/ways-to-earn/#bankjob).
+
+## Fugitives
+
+- The courthouse always has three people to find, with a name, what they did, what they wear and the district they were last seen in. Register as a bounty hunter there, or go on duty as an officer, and open the phone's Bounties app.
+- Nothing marks them: look for the clothes. Found, they run, hide, make for a car or fight.
+- Alive pays double: $800, $1,800 or $4,000. Wind a runner, put one on the ground, or talk one down at gunpoint, then cuff them.
+
+In the guide: [Bounty hunting](/guide/city-life-auto/ways-to-earn/#bounties).
 
 ## The badge and crime, back and forth
 
@@ -49,9 +67,10 @@ In the guide: [Badge and crime, back and forth](/guide/city-life-auto/the-law/#r
 - Pick a mode from your phone or the menu and stand still for 15 seconds. A card at the top of the screen counts it down. Afterwards you are back exactly where you stood.
 - "Invite everyone" puts one line in the others' chat and, for a minute, a row at the top of their Quick Play to join you.
 - Quick Play has a ladder of its own: twelve ranks, with plates, name colors and jackets along the way. All of it is for looks.
+- The Gladiator is Quick Play's own title: twenty ranks climbed by playing matches, with five badges for what you are good at, a score card everyone in the match can read and a name color that isn't for sale. Leagues run from Bronze to Diamond, and the one you end a season in is kept as a title plate. It pays money and looks, never an edge in a fight.
 - The VR games - VR DUEL, DEATHMATCH, TEAM DEATHMATCH and PLASMA DUEL - are at the arcades' VR rigs and on the console at home. On a phone they now play with the game's own two sticks, and the screen fits whichever way you hold it.
 
-In the guide: [Quick Play](/guide/city-life-auto/activities/#quickplay), [Tank Wars](/guide/city-life-auto/activities/#qptank) and [Quick Play rank](/guide/city-life-auto/activities/#qprank).
+In the guide: [Quick Play](/guide/city-life-auto/activities/#quickplay), [Tank Wars](/guide/city-life-auto/activities/#qptank), [Quick Play rank](/guide/city-life-auto/activities/#qprank) and [The Gladiator](/guide/city-life-auto/activities/#arena).
 
 ## In the air
 
@@ -69,6 +88,10 @@ In the guide: [Helicopters and planes](/guide/city-life-auto/getting-around/#air
 - A vehicle left in the middle of a junction is towed after a minute.
 
 In the guide: [Giving yourself up](/guide/city-life-auto/the-law/#giveup), [How hard the police come](/guide/city-life-auto/the-law/#cops) and [How people react](/guide/city-life-auto/the-law/#reactions).
+
+## Playing with a controller
+
+- Chat, a bug report, a crew's name, the map's search and the guide's: every place you type now opens a keyboard on the screen that a controller can use.
 
 ## For the beta
 
