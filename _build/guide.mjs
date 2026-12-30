@@ -44,6 +44,27 @@ const PICS = {
   earn: ['play/midtown-crossing.jpg', 'A Midtown boulevard and its shops, in City Life Auto', 1280, 720],
   property: ['play/valley-horseback.jpg', 'A rider on horseback in Willow Valley, in City Life Auto', 1280, 720],
 };
+// a picture under a topic's own heading: its id in the Guide -> [file under /media/cla/guide/, what it shows]
+const TOPIC_PICS = {
+  skate: ['skate.jpg', 'A skate spot under a highway'],
+  boats: ['fishboat.jpg', 'A marina with a trawler and a row of small boats'],
+  forklift: ['forklift.jpg', 'A forklift and its pallets in the yard of a fish market'],
+  towerjob: ['towerjob.jpg', 'The top floor of the tower, guards on their rounds and a case behind beams'],
+  houses: ['house.jpg', 'A mansion after dark, its owner up and about'],
+  farm: ['farm.jpg', 'A farmhouse and its rows of lavender'],
+  cinema: ['cinema.jpg', 'The Grand Theater at night, its rows of red seats'],
+  bathhouse: ['bathhouse.jpg', 'The Moonlight Spa on a wet night on the Neon Strip'],
+  fishing: ['pier.jpg', 'Anglers at the end of a pier at dusk'],
+  games: ['hoops.jpg', 'A pickup game on a basketball court'],
+  cards: ['cards.jpg', 'A card table in a bar at night'],
+  pool: ['pool.jpg', 'A game of pool in a bar at night'],
+  chess: ['chess.jpg', 'A game of chess in the park'],
+  arcade: ['arcade.jpg', 'The floor of an arcade, cabinets round the walls'],
+  carsoccer: ['soccer.jpg', 'The gate of a car soccer arena'],
+  caves: ['cave.jpg', 'Just inside the mouth of a mine, a glowing cavern beyond'],
+  sewers: ['sewers.jpg', 'At the foot of a ladder in the sewers'],
+};
+const topicPic = (id) => { const p = TOPIC_PICS[id]; if (!p || !existsSync(join(ROOT, 'media/cla/guide', p[0]))) return ''; return `<p><img class="shot" src="/media/cla/guide/${p[0]}" alt="${esc(p[1])}, in City Life Auto" width="960" height="540" loading="lazy"></p>\n`; };
 const picOf = (id) => { const p = PICS[id]; if (!p || !existsSync(join(ROOT, 'media/cla', p[0]))) return ''; return `<p><img class="shot" src="/media/cla/${p[0]}" alt="${esc(p[1])}" width="${p[2]}" height="${p[3]}" loading="lazy"></p>\n`; };
 
 // WORLD: what the Guide reads from the built world, kept small in _build/world.json so the guide can be written without
@@ -77,7 +98,7 @@ for (const s of order) {
   write(BASE + slug + '/', guidePage({ slug, title, desc: `${s.blurb} ${intro}`.slice(0, 155).replace(/\s+\S*$/, '') + '.', lede: esc(intro),
     toc: s.entries.map((e) => [e.id, e.t]),
     body: `${picOf(s.id)}<p class="note">Buttons in the text follow the switch in the guide's menu: keyboard, gamepad or touch. All three side by side are on the <a href="${BASE}controls/">Controls</a> page.</p>
-${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 id="${e.id}">${esc(e.t)}</h2>\n${paras(e.b).map((t) => `<p>${body(t)}</p>`).join('\n')}`; }).join('\n')}` }));
+${s.entries.map((e) => { words += String(e.b).split(/\s+/).length; return `<h2 id="${e.id}">${esc(e.t)}</h2>\n${topicPic(e.id)}${paras(e.b).map((t) => `<p>${body(t)}</p>`).join('\n')}`; }).join('\n')}` }));
 }
 // what the search looks through: every topic, by its name and its section
 const pagesOf = TREE.flatMap(([g, l]) => l.filter(([slug]) => slug).map(([slug, n]) => ({ t: n, s: 'Guide page', u: `${BASE}${slug}/` })));
