@@ -1,5 +1,6 @@
 title: Patch notes, December 30: Four Towers, 110 medals and the end of a story
 kind: patch
+nth: 3
 game: City Life Auto
 summary: The Top Floor has four towers now, each with an owner who minds in a different way. The story gets its last two chapters and three endings. And there is a medal for nearly everything, including a few things we won't tell you about.
 image: /media/cla/play/top-floor-penthouse.jpg

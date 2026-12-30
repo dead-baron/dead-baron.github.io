@@ -1,5 +1,6 @@
 title: Patch notes, December 30: Houses at night
 kind: patch
+nth: 1
 game: City Life Auto
 summary: The Thief gets a trade of its own. Pick a pocket from behind, or work a lock after dark and go through a house while somebody is asleep in it. Also walls for the clubs, a free bounty on whoever keeps killing you, and a lighter game for phones and tablets.
 image: /media/cla/play/house-at-night.jpg

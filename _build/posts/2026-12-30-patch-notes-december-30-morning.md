@@ -1,5 +1,6 @@
 title: Patch notes, December 30, morning: The Landlord
 kind: patch
+nth: 2
 game: City Life Auto
 summary: The story's second chapter. Somebody has bought Rosa's street and nobody has met him. Also three new floors in The Top Floor, paint for a Gladiator's tank and gunship, a banner for the wall at home, and a map that shows where each title's work starts.
 image: /media/cla/play/top-floor-gallery.jpg

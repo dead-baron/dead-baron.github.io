@@ -109,7 +109,7 @@ function readPosts() {
   }
   const seen = new Set();
   for (const p of posts) { if (seen.has(p.slug)) throw new Error(`two posts share the address ${p.slug}`); seen.add(p.slug); }
-  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.file < b.file ? 1 : -1));   // newest first
+  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (+b.nth || 0) - (+a.nth || 0) || (a.file < b.file ? 1 : -1)));   // newest first (nth: which of its day)
 }
 
 function postPage(p, newer, older) {
