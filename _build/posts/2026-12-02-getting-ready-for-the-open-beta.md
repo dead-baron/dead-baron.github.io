@@ -15,7 +15,7 @@ image: /media/cla/play/bay-speedboat.jpg
 
 <h2>DOORS YOU CAN FIND</h2>
 
-<p>Every home and every place you can walk into now opens on its south side, the side the camera looks at, so you can always see the way in. Benches, planters and trees are kept off the step in front of every door, and a door never opens straight onto a busy road without a pavement in front of it.</p>
+<p>Every home and every place you can walk into now opens on its south side, the side the camera looks at, so you can always see the way in. Benches, planters and trees are kept off the step in front of every door, and a door never opens straight onto a busy road without a sidewalk in front of it.</p>
 
 <h2>SMALLER FIXES</h2>
 

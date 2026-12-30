@@ -53,7 +53,7 @@
 <h2>A model, not a drawing</h2>
 <p>Every vehicle in the game is a small model built out of blocks. Nobody paints a car facing north-east. The game looks at the model from the camera's angle and turns what it sees into pixel art, at 32 headings round the compass.</p>
 <figure><img class="shot" src="/media/cla/devlog/turnaround.png" alt="One sports car at eight headings" width="1536" height="186" loading="lazy"><figcaption>One sports car at eight of its 32 headings, drawn by the game's own code from its model.</figcaption></figure>
-<p>For each pixel the game keeps more than a colour. It also keeps which way that bit of the surface faces, how high it sits, and whether it glows. That is the part that matters.</p>
+<p>For each pixel the game keeps more than a color. It also keeps which way that bit of the surface faces, how high it sits, and whether it glows. That is the part that matters.</p>
 <h2>Light comes later</h2>
 <p>Because each pixel knows which way it faces, the same picture can be lit after it is drawn. Noon, sunset and midnight are one sprite under three lights. At night nothing is repainted: the light goes down and the lamps come on, because a lamp is a material that glows.</p>
 <figure><img class="shot" src="/media/cla/devlog/one-model-three-hours.png" alt="The same car at noon, at dusk and at night with its lamps on" width="1152" height="280" loading="lazy"><figcaption>The same picture lit three ways. It is lit simply for this page; in the game the street lamps, shadows and weather are added too.</figcaption></figure>
@@ -64,7 +64,7 @@
 <h2>What it bought</h2>
 <ul>
 <li><strong>Night and weather for free.</strong> Dusk, lightning, a lamp post's pool of light and a police car's siren all fall on the same art.</li>
-<li><strong>One model, many cars.</strong> A paint colour is a material, so one model comes in every colour. A car that brakes is the same model with other lamps lit.</li>
+<li><strong>One model, many cars.</strong> A paint color is a material, so one model comes in every color. A car that brakes is the same model with other lamps lit.</li>
 <li><strong>Damage you can see.</strong> Dents and burnt shells are changes to the model, so they show from every side.</li>
 </ul>
 <h2>What it cost</h2>

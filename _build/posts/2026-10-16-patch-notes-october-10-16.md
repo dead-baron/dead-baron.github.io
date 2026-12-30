@@ -45,7 +45,7 @@ The biggest change this week is the ground itself. The first city was two island
 
 - The streets come alive at night: street races, police chases and armored trucks.
 - Dancing: packed club floors and your own moves.
-- New places to walk into: Pinwheel Lanes, a bowling alley; the Grand Theatre, a cinema; a diner, a fast-food place and a restaurant.
+- New places to walk into: Pinwheel Lanes, a bowling alley; the Grand Theater, a cinema; a diner, a fast-food place and a restaurant.
 - People going about their lives: a pickup game, a game of pool.
 
 ## Fighting and the law
@@ -59,7 +59,7 @@ The biggest change this week is the ground itself. The first city was two island
 
 ## Fixes
 
-- Tyres screech only when you slide or burn out.
+- Tires screech only when you slide or burn out.
 - The death screen never covers the scene, and its choices can be hidden to watch.
 - Traffic keeps out of dead ends, and no cars are left standing in the road or driving into buildings.
 - The music was re-mastered after coming out distorted and too loud, then paused while it is reworked.

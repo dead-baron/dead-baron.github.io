@@ -7,7 +7,7 @@ image: /media/cla/play/golden-hour-corner.jpg
 
 After three weeks of adding things, this week went on making them easier to reach. Most of it came from notes taken while playing on a phone.
 
-![A street corner in the city at golden hour, people on the pavement](/media/cla/play/golden-hour-corner.jpg "A corner in the city at golden hour, as it looks in December.")
+![A street corner in the city at golden hour, people on the sidewalk](/media/cla/play/golden-hour-corner.jpg "A corner in the city at golden hour, as it looks in December.")
 
 ## A new interface
 

@@ -18,7 +18,7 @@ Every vehicle in the game is a small model built out of blocks. Nobody paints a 
 
 ![One sports car at eight headings](/media/cla/devlog/turnaround.png "One sports car at eight of its 32 headings, drawn by the game's own code from its model.")
 
-For each pixel the game keeps more than a colour. It also keeps which way that bit of the surface faces, how high it sits, and whether it glows. That is the part that matters.
+For each pixel the game keeps more than a color. It also keeps which way that bit of the surface faces, how high it sits, and whether it glows. That is the part that matters.
 
 ## Light comes later
 
@@ -37,7 +37,7 @@ That does two things. It gives the game its chunky sixteen-bit look. And it mean
 ## What it bought
 
 - **Night and weather for free.** Dusk, lightning, a lamp post's pool of light and a police car's siren all fall on the same art.
-- **One model, many cars.** A paint colour is a material, so one model comes in every colour. A car that brakes is the same model with other lamps lit.
+- **One model, many cars.** A paint color is a material, so one model comes in every color. A car that brakes is the same model with other lamps lit.
 - **Damage you can see.** Dents and burnt shells are changes to the model, so they show from every side.
 
 ## What it cost

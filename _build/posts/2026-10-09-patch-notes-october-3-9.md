@@ -31,7 +31,7 @@ The land outside the city went from empty ground to a place worth driving out to
 
 ## People
 
-- A character creator: bodies, faces, hair, and outfits by slot with colours and patterns. Looks can be saved.
+- A character creator: bodies, faces, hair, and outfits by slot with colors and patterns. Looks can be saved.
 - Clothes to buy in stores by style and district, with a fitting room, a barber and a salon.
 - The city's people are dressed from the same wardrobe, with twenty street personalities that each walk their own way.
 - Motorcycles, three biker clubs that ride two by two, and six kinds of bicycle with cyclists in traffic.

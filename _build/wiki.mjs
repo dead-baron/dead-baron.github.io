@@ -87,7 +87,7 @@ async function loadArt() {
   await actors.loadArt?.();
   try { aircraft = await import(U('client/art2/aircraft.js')); } catch { aircraft = null; }
 }
-const NICE = [0, 1, 4, 6, 5, 9, 7, 2, 8, 13, 12, 3];   // paints, so neighbours in a list differ
+const NICE = [0, 1, 4, 6, 5, 9, 7, 2, 8, 13, 12, 3];   // paints, so neighbors in a list differ
 // several sprites as one picture, each at the same ground point plus its own offset in sprite pixels (a tank's turret over
 // its hull, a helicopter's blades over its mast: the game draws them as separate sprites too)
 function stack(layers) {
@@ -165,7 +165,7 @@ function weapons() {
     ['Fists and melee', (w) => w.type === 'melee'],
     ['Guns and bows', (w) => w.type === 'gun' || w.type === 'bow'],
     ['Explosives and heavy weapons', (w) => ['rocket', 'grenade', 'flame', 'deploy'].includes(w.type)],
-    ['Less-lethal, sprays and tools', (w) => ['taser', 'spray', 'tool'].includes(w.type)],
+    ['Less-lethal, sprays and tools', (w) => ['taser', 'spray', 'net', 'tool'].includes(w.type)],
   ];
   const parts = []; let n = 0;
   for (const [name, pick] of groups) {
@@ -181,7 +181,7 @@ function weapons() {
     parts.push(`<h2>${esc(name)}</h2>\n${table(['Weapon', 'Damage', 'Reach', 'Uses a second', 'Magazine', 'Sold at'], rows, list.map((w) => note(w.name, 'Weapons', 'weapons', 'w-' + w.id)))}`);
   }
   wikiPage('weapons', 'Weapons', `The ${n} weapons in City Life Auto, from bare fists to a bazooka, with the numbers the game uses for each.`,
-    `<p>Damage is out of an ordinary person's 100 health; a shotgun's is per pellet. Reach is in metres - a metre is one tile of the map. If you are arrested, illegal weapons are taken for good and legal ones are sent to your stash. How the police respond to what you do with them is on <a href="${BASE}the-law/">the law</a> page.</p>
+    `<p>Damage is out of an ordinary person's 100 health; a shotgun's is per pellet. Reach is in meters - a meter is one tile of the map. If you are arrested, illegal weapons are taken for good and legal ones are sent to your stash. How the police respond to what you do with them is on <a href="${BASE}the-law/">the law</a> page.</p>
 ${parts.join('\n')}`, `${n} weapons`);
 }
 

@@ -17,9 +17,9 @@ It also showed its limits within days. It was small, and one block looked much l
 
 ## Two: the city at real size
 
-On October 6 the city's core was laid out again at real size. Streets became as wide as streets, with pavements that differ by district, and a two-lane highway with proper interchanges ran round it.
+On October 6 the city's core was laid out again at real size. Streets became as wide as streets, with sidewalks that differ by district, and a two-lane highway with proper interchanges ran round it.
 
-"Real size" was the lesson. A tile of the map is a metre. Once a street is built to that scale, a walk across town takes as long as it should, and a car is worth having.
+"Real size" was the lesson. A tile of the map is a meter. Once a street is built to that scale, a walk across town takes as long as it should, and a car is worth having.
 
 The same week the countryside got its first places that were designed and not generated: a waterfall in a gorge, a canyon with a natural arch, a lighthouse.
 
@@ -27,7 +27,7 @@ The same week the countryside got its first places that were designed and not ge
 
 So the whole world was drawn again as one region, and it went live on October 15.
 
-![The world today, as the game's own map draws it](/media/cla/world/world-map.jpg "The third world. About six and a half kilometres from west to east.")
+![The world today, as the game's own map draws it](/media/cla/world/world-map.jpg "The third world. About six and a half kilometers from west to east.")
 
 - **A city on a gulf.** Metro City and Southbank sit side by side, joined across a canal, with islands to the south and a container port and an airport to the west.
 - **Four kinds of country.** Redwood forest and granite mountains in the north-west, marsh and coast in the south-west, farms and a lake in the north, and a red desert in the east with a casino town in it.

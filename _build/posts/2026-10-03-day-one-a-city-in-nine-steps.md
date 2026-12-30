@@ -7,7 +7,7 @@ updated: 2026-12-26
 
 The first playable build of City Life Auto is dated October 3, 2026. It was planned as nine steps, each one playable, each with a short list of things to try before the next began. Most of the rules the game still runs on were set that day.
 
-![A delivery truck on a street of flat grey tiles, from the first build](/media/cla/history/2026-10-03-first-street.jpg "The first build: flat tiles, plain roofs, and a job already running.")
+![A delivery truck on a street of flat gray tiles, from the first build](/media/cla/history/2026-10-03-first-street.jpg "The first build: flat tiles, plain roofs, and a job already running.")
 
 ## Start with the server
 
@@ -50,7 +50,7 @@ A player could also join the police from day one, by earning the city's trust fi
 
 ## People, weather and money
 
-The seventh step filled the pavements. Executives, construction crews, athletes and drunks walked the streets, and dived out of the way of a speeding car with very different odds. Pull a driver out of a car and some ran, while others fought back.
+The seventh step filled the sidewalks. Executives, construction crews, athletes and drunks walked the streets, and dived out of the way of a speeding car with very different odds. Pull a driver out of a car and some ran, while others fought back.
 
 The eighth gave the city a clock: a twenty-minute day with five minutes of night, street lamps and headlights, and now and then rain that made the asphalt slick.
 
@@ -64,7 +64,7 @@ The ninth was money: shops, a bank, courier and harvest contracts, fishing off t
 
 Before anyone played it, the server was run with a hundred simulated players at once, to see that it kept up.
 
-Later the same day the build had its first art pass, and the grey roofs were gone.
+Later the same day the build had its first art pass, and the gray roofs were gone.
 
 ![A hospital front after the first art pass](/media/cla/history/2026-10-03-hospital-day.jpg "The same day, after the first art pass.")
 

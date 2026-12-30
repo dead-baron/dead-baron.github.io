@@ -13,7 +13,7 @@ Last week the world got bigger. This week it got specific. District by district,
 
 - **Midtown** was planned twice. It ended with long blocks, a boulevard, the Commons, one-way streets, parking lanes with cars parked in them, and an elevated railway over Trestle Street with stairs up to the platform.
 - Midtown's shops are named and can be walked into: the main streets' counters, a laundromat, a bookshop, a record shop.
-- The pavements are busier, the station has rush hours, and neighbours sit out on the stoops. Delivery vans stand in the loading bays and a road crew works the street.
+- The sidewalks are busier, the station has rush hours, and neighbors sit out on the stoops. Delivery vans stand in the loading bays and a road crew works the street.
 - The same treatment went to the Neon Strip, the Harbor waterfront, Downtown round Greenfield Park, the Civic Center, Northgate, Old Town with its quay and piazza, The Yards, the Stadium District, the Pink Mile, the Arts District, Bayside Heights, West Hills and Southside.
 - Outside the city: Westport Center and its container terminal, Cedar Falls, Sunset Beach's boardwalk, Lakeside Greens, Pine Hills, Coral Cay, Gull Harbor, North Point, The Bluffs, Northshore, the airport and Lucky Mesa's Strip.
 - Street performers: five acts with pitches by the fountains and crowds that stop to listen. Chess in the parks.
