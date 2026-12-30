@@ -95,3 +95,16 @@ In the guide: [The Cage](/guide/city-life-auto/ways-to-earn/#cagejob).
 - Joining is free, once and for good, and there is a coat in it for you.
 
 In the guide: [Clubs](/guide/city-life-auto/activities/#clubs).
+
+## The Favor: the story begins
+
+- Rosa did you a favor the day you got off the train. Now she would like one back. **Chapter one** is in the Missions app, under Story.
+- Seven steps, whenever you like: a parcel, a car, a coffee, a truck full of gold, and a man called Danny who talks too much.
+- Twice you hold something that two people want. Whoever you bring it to is your answer.
+- Play it alone, or bring friends for the big jobs. Leave it and pick it up another day.
+
+In the guide: [The story](/guide/city-life-auto/ways-to-earn/#story).
+
+## Fixed
+
+- One of the casino guards in The Cage could stop walking and stare at the cage all night. He does his rounds again.
